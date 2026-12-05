@@ -1,0 +1,186 @@
+
+/* CareConnect Demo Payment Page */
+
+.payment-container {
+    width: 90%;
+    max-width: 850px;
+    margin: 50px auto;
+}
+
+.payment-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.payment-heading h1 {
+    color: #5C3A25;
+    font-size: 34px;
+    margin: 12px 0;
+}
+
+.payment-heading p {
+    line-height: 1.6;
+}
+
+/* Payment card */
+
+.payment-card {
+    background: white;
+    max-width: 650px;
+    margin: auto;
+    padding: 32px;
+    border-radius: 12px;
+    box-shadow: 0 5px 22px rgba(75, 51, 37, 0.10);
+}
+
+.payment-summary h2,
+.payment-method-section h2 {
+    color: #5C3A25;
+    margin-bottom: 20px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 13px 0;
+    border-bottom: 1px solid #E8D5BC;
+    overflow-wrap: anywhere;
+}
+
+.summary-row span {
+    color: #777;
+}
+
+.summary-row strong {
+    text-align: right;
+}
+
+.total-row {
+    margin-top: 8px;
+    padding: 18px 0;
+    font-size: 19px;
+    border-bottom: none;
+}
+
+.total-row strong {
+    color: #8B5E3C;
+}
+
+/* Payment methods */
+
+.payment-method-section {
+    margin-top: 30px;
+}
+
+.payment-option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px;
+    margin-bottom: 12px;
+    border: 1px solid #D5C1AA;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.payment-option:hover {
+    background: #FAF5ED;
+    border-color: #8B5E3C;
+}
+
+.payment-option input {
+    accent-color: #8B5E3C;
+    width: 17px;
+    height: 17px;
+    cursor: pointer;
+}
+
+.payment-icon {
+    font-size: 25px;
+}
+
+.payment-option strong {
+    display: block;
+    color: #5C3A25;
+    margin-bottom: 5px;
+}
+
+.payment-option small {
+    color: #777;
+}
+
+/* Demo warning */
+
+.demo-warning {
+    background: #FFF5E6;
+    border: 1px solid #E5C38E;
+    padding: 16px;
+    border-radius: 8px;
+    margin-top: 25px;
+}
+
+.demo-warning strong {
+    color: #80552D;
+}
+
+.demo-warning p {
+    color: #765E45;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 6px;
+}
+
+/* Buttons */
+
+.pay-button,
+.cancel-button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 7px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 18px;
+}
+
+.pay-button {
+    background: #5C3A25;
+    color: white;
+    font-weight: bold;
+}
+
+.pay-button:hover {
+    background: #8B5E3C;
+}
+
+.pay-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+.cancel-button {
+    background: #F0E5D8;
+    color: #5C3A25;
+}
+
+.cancel-button:hover {
+    background: #E8D5BC;
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+    .payment-heading h1 {
+        font-size: 27px;
+    }
+
+    .payment-card {
+        padding: 20px;
+    }
+
+    .summary-row {
+        font-size: 14px;
+    }
+}

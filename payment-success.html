@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donation Confirmation | CareConnect</title>
+
+    <link rel="stylesheet" href="donation.css">
+    <link rel="stylesheet" href="payment-success.css">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">CareConnect</div>
+
+        <ul class="nav-links">
+            <li><a href="volunteer-dashboard.html">Dashboard</a></li>
+            <li><a href="index.html">Home</a></li>
+        </ul>
+    </nav>
+
+    <main class="success-container">
+
+        <section class="success-card">
+
+            <div class="success-icon">✓</div>
+
+            <p class="welcome-label">CARECONNECT DONATION</p>
+
+            <h1>Thank You for Your Support!</h1>
+
+            <p class="success-message">
+                Your demo donation has been successfully simulated.
+                Your kindness can make a meaningful difference
+                in the lives of elderly residents.
+            </p>
+
+            <div class="receipt-box">
+
+                <h2>Donation Receipt</h2>
+
+                <div class="receipt-row">
+                    <span>Organisation</span>
+                    <strong id="receiptOrganization">
+                        Saanidhya Senior Living Old Age Home
+                    </strong>
+                </div>
+
+                <div class="receipt-row">
+                    <span>Donation Amount</span>
+                    <strong id="receiptAmount">₹0</strong>
+                </div>
+
+                <div class="receipt-row">
+                    <span>Payment Method</span>
+                    <strong id="receiptMethod">-</strong>
+                </div>
+
+                <div class="receipt-row">
+                    <span>Transaction Reference</span>
+                    <strong id="receiptTransaction">-</strong>
+                </div>
+
+                <div class="receipt-row">
+                    <span>Date</span>
+                    <strong id="receiptDate">-</strong>
+                </div>
+
+                <div class="receipt-row">
+                    <span>Status</span>
+                    <strong class="demo-status">DEMO SUCCESS</strong>
+                </div>
+
+            </div>
+
+            <p class="demo-disclaimer">
+                This is a simulated demonstration receipt only.
+                No real money was transferred.
+                This is not proof of an actual donation.
+            </p>
+
+            <div class="success-actions">
+
+                <button
+                    type="button"
+                    onclick="window.location.href='volunteer-dashboard.html'">
+                    Back to Dashboard
+                </button>
+
+                <button
+                    type="button"
+                    class="secondary-btn"
+                    onclick="window.location.href='donation.html'">
+                    Make Another Demo Donation
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="payment-success.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donation Payment | CareConnect</title>
+
+    <link rel="stylesheet" href="donation.css">
+    <link rel="stylesheet" href="payment.css">
+
+    <style>
+        .organization-name {
+            text-align: center;
+            font-weight: bold;
+            margin: 12px 0;
+            color: #654321;
+        }
+
+        .qr-section {
+            display: none;
+            text-align: center;
+            margin: 22px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+        }
+
+        #qrCode {
+            display: flex;
+            justify-content: center;
+            margin: 18px auto;
+            min-height: 200px;
+        }
+
+        #qrCode img,
+        #qrCode canvas {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .qr-note {
+            font-size: 13px;
+            line-height: 1.5;
+            color: #795548;
+        }
+
+        .payment-option {
+            cursor: pointer;
+        }
+
+        .demo-warning {
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">CareConnect</div>
+
+        <ul class="nav-links">
+            <li><a href="donation.html">Back to Donation</a></li>
+            <li><a href="volunteer-dashboard.html">Dashboard</a></li>
+        </ul>
+    </nav>
+
+    <main class="payment-container">
+
+        <section class="payment-heading">
+            <p class="welcome-label">DONATION CHECKOUT</p>
+            <h1>Complete Your Donation</h1>
+            <p>Choose your preferred payment demonstration method.</p>
+        </section>
+
+        <section class="payment-card">
+
+            <div class="payment-summary">
+                <h2>Donation Summary</h2>
+
+                <p class="organization-name">
+                    Saanidhya Senior Living Old Age Home
+                </p>
+
+                <div class="summary-row total-row">
+                    <span>Total Donation</span>
+                    <strong id="paymentAmount">₹0</strong>
+                </div>
+            </div>
+
+            <div class="payment-method-section">
+
+                <h2>Choose Payment Method</h2>
+
+                <label class="payment-option">
+                    <input
+                        type="radio"
+                        name="paymentMethod"
+                        value="UPI"
+                        checked>
+
+                    <span class="payment-icon">📱</span>
+
+                    <span>
+                        <strong>UPI QR Code</strong>
+                        <small>Scan to view the organisation's donation page</small>
+                    </span>
+                </label>
+
+                <label class="payment-option">
+                    <input
+                        type="radio"
+                        name="paymentMethod"
+                        value="Net Banking">
+
+                    <span class="payment-icon">🏦</span>
+
+                    <span>
+                        <strong>Net Banking</strong>
+                        <small>Demonstration payment option</small>
+                    </span>
+                </label>
+
+            </div>
+
+            <div class="qr-section" id="qrSection">
+
+                <h2>Scan QR Code</h2>
+
+                <div id="qrCode"></div>
+
+                <p>
+                    Donation Amount:
+                    <strong id="qrAmount">₹0</strong>
+                </p>
+
+                <p class="qr-note">
+                    Scan this QR code using your phone camera.
+                    It will open the CareConnect donation details page
+                    displaying the organisation name and donation amount.
+                </p>
+
+            </div>
+
+            <div class="demo-warning">
+                <strong>Demo Payment Only</strong>
+                <p>
+                    This is a college project demonstration.
+                    No real payment will be processed.
+                    No personal or banking details are collected.
+                </p>
+            </div>
+
+            <button type="button" id="payButton" class="pay-button">
+                Complete Demo Payment
+            </button>
+
+            <button
+                type="button"
+                class="cancel-button"
+                onclick="window.location.href='donation.html'">
+                Cancel and Go Back
+            </button>
+
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <script src="payment.js"></script>
+
+</body>
+</html>

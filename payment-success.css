@@ -1,0 +1,142 @@
+
+/* CareConnect - Donation Confirmation */
+
+.success-container {
+    width: 90%;
+    max-width: 750px;
+    margin: 55px auto;
+}
+
+.success-card {
+    background: white;
+    padding: 40px;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 5px 25px rgba(75, 51, 37, 0.10);
+}
+
+.success-icon {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 22px;
+    border-radius: 50%;
+    background: #E8F1E5;
+    color: #557A49;
+    font-size: 48px;
+    line-height: 75px;
+    font-weight: bold;
+}
+
+.success-card h1 {
+    color: #5C3A25;
+    font-size: 32px;
+    margin: 12px 0;
+}
+
+.success-message {
+    color: #777;
+    line-height: 1.7;
+    margin: 15px 0 28px;
+}
+
+/* Receipt */
+
+.receipt-box {
+    text-align: left;
+    background: #FAF5ED;
+    border: 1px solid #E8D5BC;
+    border-radius: 10px;
+    padding: 25px;
+    margin-top: 25px;
+}
+
+.receipt-box h2 {
+    color: #5C3A25;
+    margin-bottom: 18px;
+    text-align: center;
+}
+
+.receipt-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 13px 0;
+    border-bottom: 1px solid #E8D5BC;
+    font-size: 14px;
+}
+
+.receipt-row:last-child {
+    border-bottom: none;
+}
+
+.receipt-row span {
+    color: #777;
+}
+
+.receipt-row strong {
+    color: #5C3A25;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.demo-status {
+    color: #557A49 !important;
+}
+
+/* Disclaimer */
+
+.demo-disclaimer {
+    font-size: 12px;
+    color: #96734F;
+    line-height: 1.6;
+    margin: 22px 0;
+}
+
+/* Buttons */
+
+.success-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.success-actions button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 7px;
+    background: #5C3A25;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.success-actions button:hover {
+    background: #8B5E3C;
+}
+
+.success-actions .secondary-btn {
+    background: #F0E5D8;
+    color: #5C3A25;
+}
+
+.success-actions .secondary-btn:hover {
+    background: #E8D5BC;
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+    .success-card {
+        padding: 22px;
+    }
+
+    .success-card h1 {
+        font-size: 25px;
+    }
+
+    .receipt-row {
+        font-size: 12px;
+    }
+}
