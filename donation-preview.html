@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donation Details | CareConnect</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5eee5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .payment-card {
+            background: white;
+            width: 90%;
+            max-width: 400px;
+            padding: 30px 22px;
+            border-radius: 16px;
+            text-align: center;
+            box-shadow: 0 5px 20px #0002;
+        }
+
+        .icon {
+            font-size: 45px;
+        }
+
+        h2 {
+            color: #68452e;
+            margin-bottom: 10px;
+        }
+
+        .amount {
+            font-size: 32px;
+            font-weight: bold;
+            color: #68452e;
+            margin: 20px;
+        }
+
+        .details {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .demo {
+            background: #fff3d6;
+            color: #805b20;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-top: 20px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #795438;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="payment-card">
+    <div class="icon">🏡</div>
+
+    <h2>Saanidhya Senior Living Old Age Home</h2>
+
+    <p class="details">
+        You are viewing the donation details for
+        <strong>CareConnect</strong>.
+    </p>
+
+    <div class="amount" id="amount">₹0</div>
+
+    <p class="details">Purpose: Elderly Care Donation</p>
+
+    <div class="demo">
+        DEMO PAGE — No real payment will be collected.
+    </div>
+
+    <button onclick="window.location.href='payment.html'">
+        Continue to CareConnect
+    </button>
+</div>
+
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const amount = Number(params.get("amount"));
+
+    document.getElementById("amount").textContent =
+        Number.isSafeInteger(amount) && amount > 0
+            ? "₹" + amount.toLocaleString("en-IN")
+            : "Amount not specified";
+</script>
+
+</body>
+</html>
