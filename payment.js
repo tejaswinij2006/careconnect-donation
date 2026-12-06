@@ -1,48 +1,45 @@
 
 document.addEventListener("DOMContentLoaded", function () {
 
-    const donation = JSON.parse(
-        localStorage.getItem("careConnectDonation") || "null"
-    );
-
     const organization = "Saanidhya Senior Living Old Age Home";
 
-    if (
-        !donation ||
-        !Number.isSafeInteger(Number(donation.amount)) ||
-        Number(donation.amount) <= 0
-    ) {
-        alert("Please select a donation amount first.");
-        window.location.href = "donation.html";
+    let donation;
+
+    try {
+        donation = JSON.parse(
+            localStorage.getItem("careConnectDonation") || "null"
+        );
+    } catch (error) {
+        donation = null;
+    }
+
+    const amount = Number(donation?.amount);
+
+    if (!Number.isSafeInteger(amount) || amount <= 0) {
+        alert("Please select a valid donation amount first.");
+        window.location.replace("donation.html");
         return;
     }
 
-    const amount = Number(donation.amount);
-
-    // Display donation amount
-    document.getElementById("paymentAmount").textContent =
-        "₹" + amount.toLocaleString("en-IN");
-
-    const methods = document.querySelectorAll(
-        'input[name="paymentMethod"]'
-    );
-
+    const paymentAmount = document.getElementById("paymentAmount");
     const qrSection = document.getElementById("qrSection");
     const qrCode = document.getElementById("qrCode");
     const qrAmount = document.getElementById("qrAmount");
     const payButton = document.getElementById("payButton");
 
-    // Generate QR code
+    const methods = document.querySelectorAll(
+        'input[name="paymentMethod"]'
+    );
+
+    paymentAmount.textContent =
+        "₹" + amount.toLocaleString("en-IN");
+
+    qrAmount.textContent =
+        "₹" + amount.toLocaleString("en-IN");
+
     function generateQR() {
 
         qrCode.innerHTML = "";
-
-        const currentPage = new URL(
-            "donation-preview.html",
-            window.location.href
-        );
-
-        currentPage.searchParams.set("amount", amount);
 
         if (typeof QRCode === "undefined") {
             qrCode.textContent =
@@ -50,18 +47,22 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
+        const confirmationURL = new URL(
+            "payment-confirmation.html",
+            window.location.href
+        );
+
+        confirmationURL.searchParams.set("amount", amount);
+        confirmationURL.searchParams.set("method", "UPI");
+
         new QRCode(qrCode, {
-            text: currentPage.href,
+            text: confirmationURL.href,
             width: 200,
             height: 200,
             correctLevel: QRCode.CorrectLevel.H
         });
-
-        qrAmount.textContent =
-            "₹" + amount.toLocaleString("en-IN");
     }
 
-    // Show QR for UPI and hide it for Net Banking
     function updatePaymentMethod() {
 
         const selected = document.querySelector(
@@ -80,10 +81,10 @@ document.addEventListener("DOMContentLoaded", function () {
         method.addEventListener("change", updatePaymentMethod);
     });
 
-    // IMPORTANT: Run once when page loads
     updatePaymentMethod();
 
-    // Demo payment button
+    payButton.textContent = "Proceed to Confirmation";
+
     payButton.addEventListener("click", function () {
 
         const selected = document.querySelector(
@@ -95,21 +96,22 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        const payment = {
+        const pendingPayment = {
             organization: organization,
             amount: amount,
-            method: selected.value,
-            transactionId: "CC-DEMO-" + Date.now(),
-            date: new Date().toLocaleString("en-IN"),
-            status: "DEMO_SUCCESS"
+            method: selected.value
         };
 
         localStorage.setItem(
-            "careConnectPayment",
-            JSON.stringify(payment)
+            "careConnectPendingPayment",
+            JSON.stringify(pendingPayment)
         );
 
-        window.location.href = "payment-success.html";
+        window.location.href =
+            "payment-confirmation.html?amount=" +
+            amount +
+            "&method=" +
+            encodeURIComponent(selected.value);
     });
 
 });
