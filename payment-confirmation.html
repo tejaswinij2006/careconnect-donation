@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donation Confirmation | CareConnect</title>
+
+    <link rel="stylesheet" href="donation.css">
+
+    <style>
+        body {
+            background: #f7f1e8;
+            font-family: Arial, sans-serif;
+        }
+
+        .confirmation-card {
+            max-width: 480px;
+            margin: 70px auto;
+            padding: 35px 25px;
+            background: white;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #654321;
+        }
+
+        .organization {
+            color: #795548;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .amount {
+            font-size: 30px;
+            font-weight: bold;
+            color: #654321;
+            margin: 20px 0;
+        }
+
+        .demo-note {
+            background: #fff3cd;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 20px;
+            background: #654321;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .back-link {
+            display: block;
+            margin-top: 15px;
+            color: #654321;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="confirmation-card">
+
+        <h1>Donation Details</h1>
+
+        <p class="organization">
+            Saanidhya Senior Living Old Age Home
+        </p>
+
+        <p>Your selected donation amount</p>
+
+        <div class="amount" id="confirmationAmount">₹0</div>
+
+        <p id="confirmationMethod"></p>
+
+        <div class="demo-note">
+            This is a college project demonstration.
+            No real payment will be processed.
+        </div>
+
+        <button type="button" id="proceedButton">
+            Proceed Pay
+        </button>
+
+        <a class="back-link" href="payment.html">
+            Back to Payment Page
+        </a>
+
+    </div>
+
+    <script src="payment-confirmation.js"></script>
+
+</body>
+</html>
