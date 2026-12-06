@@ -3,6 +3,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
     const organization = "Saanidhya Senior Living Old Age Home";
 
+    const websiteURL =
+        "https://tejaswinij2006.github.io/careconnect-donation/";
+
     let donation;
 
     try {
@@ -42,14 +45,13 @@ document.addEventListener("DOMContentLoaded", function () {
         qrCode.innerHTML = "";
 
         if (typeof QRCode === "undefined") {
-            qrCode.textContent =
-                "QR library unavailable. Please check your internet connection.";
+            qrCode.textContent = "QR library unavailable.";
             return;
         }
 
         const confirmationURL = new URL(
             "payment-confirmation.html",
-            window.location.href
+            websiteURL
         );
 
         confirmationURL.searchParams.set("amount", amount);
@@ -95,17 +97,6 @@ document.addEventListener("DOMContentLoaded", function () {
             alert("Please select a payment method.");
             return;
         }
-
-        const pendingPayment = {
-            organization: organization,
-            amount: amount,
-            method: selected.value
-        };
-
-        localStorage.setItem(
-            "careConnectPendingPayment",
-            JSON.stringify(pendingPayment)
-        );
 
         window.location.href =
             "payment-confirmation.html?amount=" +
