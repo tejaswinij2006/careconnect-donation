@@ -184,3 +184,18 @@
         font-size: 14px;
     }
 }
+.back-dashboard-button {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 12px 22px;
+    background: #e8f1ec;
+    color: #245c43;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.back-dashboard-button:hover {
+    background: #245c43;
+    color: white;
+}
