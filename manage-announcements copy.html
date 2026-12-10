@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Announcements | Care Connect</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .announcement-form {
+            max-width: 750px;
+            margin: 30px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+        }
+
+        .announcement-form label {
+            display: block;
+            margin-top: 18px;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        .announcement-form input,
+        .announcement-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 8px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 15px;
+        }
+
+        .announcement-form textarea {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        .announcement-form button {
+            margin-top: 22px;
+            padding: 12px 24px;
+            background: #145c38;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .announcement-form button:hover {
+            background: #0e452a;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">CareConnect</div>
+    <ul class="nav-links">
+        <li><a href="staff-dashboard.html">Dashboard</a></li>
+        <li><a href="login.html">Logout</a></li>
+    </ul>
+</nav>
+
+<main class="dashboard-container">
+
+    <section class="dashboard-heading">
+        <p class="welcome-label">STAFF PORTAL</p>
+        <h1>Manage Announcements</h1>
+        <p>Create and publish important updates for residents and volunteers.</p>
+    </section>
+
+    <section class="announcement-form">
+
+        <h2>Create New Announcement</h2>
+
+        <form action="/add-announcement" method="post">
+
+            <label for="title">Announcement Title</label>
+            <input type="text" id="title" name="title"
+            placeholder="Enter announcement title" required>
+
+            <label for="date">Announcement Date</label>
+            <input type="date" id="date" name="date" required>
+
+            <label for="description">Description</label>
+            <textarea id="description" name="description"
+            placeholder="Enter announcement details"
+            required></textarea>
+            <button type="submit">Publish Announcement</button>
+
+        </form>
+
+        <p id="message"></p>
+
+    </section>
+
+    <p class="back-link">
+        <a href="staff-dashboard.html">Back to Dashboard</a>
+    </p>
+
+</main>
+
+</body>
+</html>

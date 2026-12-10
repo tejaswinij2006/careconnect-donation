@@ -1,0 +1,271 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activities | CareConnect</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .back-link {
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .back-link a {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 24px;
+            background-color: #e8f1ec;
+            color: #245c43;
+            text-decoration: none;
+            font-weight: 600;
+            border: 1px solid #c8ded1;
+            border-radius: 10px;
+            transition: 0.3s ease;
+        }
+
+        .back-link a:hover {
+            background-color: #245c43;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .delete-button {
+            margin-top: 12px;
+            padding: 10px 20px;
+            background-color: #c0392b;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .delete-button:hover {
+            background-color: #962d22;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">CareConnect</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="login.html">Login</a></li>
+        </ul>
+    </nav>
+
+    <main class="dashboard-container">
+
+        <section class="dashboard-heading">
+            <p class="welcome-label">CARECONNECT PROGRAMS</p>
+            <h1>Upcoming Activities</h1>
+            <p>Explore programs, participate and spend meaningful time together.</p>
+        </section>
+
+        <section class="dashboard-grid" id="activities-list">
+            <p>Loading activities...</p>
+        </section>
+
+        <p class="back-link">
+            <a id="backlink" href="resident-dashboard.html">
+                <span>←</span> Back to Dashboard
+            </a>
+        </p>
+
+    </main>
+
+    <script>
+
+        const params = new URLSearchParams(window.location.search);
+        const view = params.get("view") || params.get("role") || "resident";
+
+        const backLink = document.getElementById("backlink");
+
+        if (view === "staff") {
+
+            backLink.href = "staff-dashboard.html";
+            backLink.innerHTML =
+                "<span>←</span> Back to Staff Dashboard";
+
+        } else if (view === "volunteer") {
+
+            backLink.href = "volunteer-dashboard.html";
+            backLink.innerHTML =
+                "<span>←</span> Back to Volunteer Dashboard";
+
+        } else {
+
+            backLink.href = "resident-dashboard.html";
+            backLink.innerHTML =
+                "<span>←</span> Back to Resident Dashboard";
+
+        }
+
+        const isStaff = view === "staff";
+
+        // LOAD ACTIVITIES
+        async function loadActivities() {
+
+            const container =
+                document.getElementById("activities-list");
+
+            try {
+
+                const response = await fetch("/activities");
+
+                if (!response.ok) {
+                    throw new Error("Could not load activities");
+                }
+
+                const activities = await response.json();
+
+                container.innerHTML = "";
+
+                if (activities.length === 0) {
+
+                    container.textContent =
+                        "No activities available.";
+
+                    return;
+                }
+
+                activities.forEach(activity => {
+
+                    const card = document.createElement("div");
+                    card.className = "dashboard-card";
+
+                    const title = document.createElement("h3");
+                    title.textContent = activity.title;
+
+                    card.appendChild(title);
+
+                    const details = [
+                        "Category: " + activity.category,
+                        "Date: " + activity.activity_date,
+                        "Time: " + activity.activity_time,
+                        "Location: " + activity.location,
+                        activity.description || ""
+                    ];
+
+                    details.forEach(detail => {
+
+                        const p = document.createElement("p");
+                        p.textContent = detail;
+
+                        card.appendChild(p);
+
+                    });
+
+                    // STAFF DELETE BUTTON
+                    if (isStaff) {
+
+                        const deleteButton =
+                            document.createElement("button");
+
+                        deleteButton.type = "button";
+                        deleteButton.className = "delete-button";
+                        deleteButton.textContent = "Delete Activity";
+
+                        deleteButton.addEventListener("click", function () {
+
+                            deleteActivity(activity.activity_id);
+
+                        });
+
+                        card.appendChild(deleteButton);
+
+                    } else {
+
+                        // RESIDENT AND VOLUNTEER REGISTRATION
+                        const link = document.createElement("a");
+
+                        link.href =
+                            "activity-registration.html?id=" +
+                            encodeURIComponent(activity.activity_id) +
+                            "&view=" +
+                            encodeURIComponent(view);
+
+                        link.className = "register-button";
+                        link.textContent = "Register to Participate";
+
+                        card.appendChild(link);
+
+                    }
+
+                    container.appendChild(card);
+
+                });
+
+            } catch (error) {
+
+                container.textContent =
+                    "Unable to load activities. Please try again.";
+
+                console.error(error);
+
+            }
+        }
+
+        // DELETE ACTIVITY FROM MYSQL
+        async function deleteActivity(activityId) {
+
+            const confirmation = confirm(
+                "Are you sure you want to delete this activity?"
+            );
+
+            if (!confirmation) {
+                return;
+            }
+
+            try {
+
+                const response = await fetch("/delete-activity", {
+
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/x-www-form-urlencoded"
+                    },
+
+                    body: "id=" + encodeURIComponent(activityId)
+
+                });
+
+                const message = await response.text();
+
+                if (!response.ok) {
+
+                    alert(message);
+                    return;
+
+                }
+
+                alert("Activity deleted successfully!");
+
+                // Refresh activity list
+                loadActivities();
+
+            } catch (error) {
+
+                console.error("Delete error:", error);
+
+                alert(
+                    "Unable to delete activity. Please try again."
+                );
+
+            }
+        }
+
+        loadActivities();
+
+    </script>
+
+</body>
+</html>

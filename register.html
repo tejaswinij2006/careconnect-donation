@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volunteer Registration | CareConnect</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .popup-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            padding: 20px;
+        }
+
+        .popup-box {
+            background: #FAF5ED;
+            padding: 30px;
+            border-radius: 14px;
+            width: 100%;
+            max-width: 380px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+        }
+
+        .popup-icon {
+            font-size: 45px;
+            color: #557A49;
+            margin-bottom: 12px;
+        }
+
+        .popup-box h2 {
+            color: #5C3A25;
+            margin-bottom: 12px;
+        }
+
+        .popup-box p {
+            color: #6B5545;
+            line-height: 1.6;
+            margin-bottom: 22px;
+        }
+
+        .popup-box button {
+            background: #5C3A25;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .popup-box button:hover {
+            background: #8B5E3C;
+        }
+
+        #popupTitle.error {
+            color: #A33A32;
+        }
+
+        #popupIcon.error {
+            color: #A33A32;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">CareConnect</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="login.html">Login</a></li>
+        </ul>
+    </nav>
+
+    <main class="login-container">
+        <div class="login-card">
+
+            <h2>Volunteer Registration</h2>
+            <p>Create your CareConnect volunteer account.</p>
+
+            <form id="registrationForm">
+
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name"
+                       placeholder="Enter your full name" required>
+
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email"
+                       placeholder="Enter your email" required>
+
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone"
+                       placeholder="Enter your phone number"
+                       pattern="[0-9]{10}" maxlength="10" required>
+
+                <label for="password">Password</label>
+                <input type="password" id="password"
+                       name="password"
+                       placeholder="Create a password" required>
+
+                <label for="confirmPassword">Confirm Password</label>
+                <input type="password" id="confirmPassword"
+                       name="confirmPassword"
+                       placeholder="Re-enter your password" required>
+
+                <button type="submit" id="registerButton">
+                    Create Account
+                </button>
+
+            </form>
+
+            <p class="register-link">
+                Already registered?
+                <a href="login.html">Login here</a>
+            </p>
+
+            <p class="back-link">
+                <a href="index.html">Back to Home</a>
+            </p>
+
+        </div>
+    </main>
+
+    <!-- Custom Popup -->
+    <div class="popup-overlay" id="popupOverlay">
+        <div class="popup-box" role="dialog" aria-modal="true"
+             aria-labelledby="popupTitle">
+
+            <div class="popup-icon" id="popupIcon">✓</div>
+
+            <h2 id="popupTitle">Registration Successful!</h2>
+
+            <p id="popupMessage">
+                Your CareConnect account has been created successfully.
+            </p>
+
+            <button type="button" id="popupButton">Continue</button>
+
+        </div>
+    </div>
+
+    <script>
+        const form = document.getElementById("registrationForm");
+        const registerButton = document.getElementById("registerButton");
+
+        const popupOverlay = document.getElementById("popupOverlay");
+        const popupTitle = document.getElementById("popupTitle");
+        const popupMessage = document.getElementById("popupMessage");
+        const popupIcon = document.getElementById("popupIcon");
+        const popupButton = document.getElementById("popupButton");
+
+        let registrationSuccessful = false;
+
+        function showPopup(success, message) {
+            registrationSuccessful = success;
+
+            popupTitle.textContent = success
+                ? "Registration Successful!"
+                : "Registration Failed";
+
+            popupMessage.textContent = message;
+
+            popupIcon.textContent = success ? "✓" : "!";
+            popupIcon.className = success
+                ? "popup-icon"
+                : "popup-icon error";
+
+            popupTitle.className = success ? "" : "error";
+
+            popupButton.textContent = success
+                ? "Go to Login"
+                : "Try Again";
+
+            popupOverlay.style.display = "flex";
+        }
+
+        popupButton.addEventListener("click", function () {
+            popupOverlay.style.display = "none";
+
+            if (registrationSuccessful) {
+                window.location.href = "login.html";
+            }
+        });
+
+        form.addEventListener("submit", async function (event) {
+            event.preventDefault();
+
+            const password =
+                document.getElementById("password").value;
+
+            const confirmPassword =
+                document.getElementById("confirmPassword").value;
+
+            if (password !== confirmPassword) {
+                showPopup(false, "Passwords do not match. Please try again.");
+                return;
+            }
+
+            registerButton.disabled = true;
+            registerButton.textContent = "Creating Account...";
+
+            try {
+                const formData = new URLSearchParams();
+
+                formData.append("name",
+                    document.getElementById("name").value.trim());
+
+                formData.append("email",
+                    document.getElementById("email").value.trim());
+
+                formData.append("phone",
+                    document.getElementById("phone").value.trim());
+
+                formData.append("password", password);
+
+                const response = await fetch("/register", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type":
+                            "application/x-www-form-urlencoded"
+                    },
+                    body: formData.toString()
+                });
+
+                const result = await response.text();
+
+                if (!response.ok) {
+                    throw new Error(
+                        result || "Registration could not be completed."
+                    );
+                }
+
+                form.reset();
+
+                showPopup(
+                    true,
+                    "Your CareConnect volunteer account has been created successfully."
+                );
+
+            } catch (error) {
+                showPopup(
+                    false,
+                    error.message || "Unable to connect to the server. Please try again."
+                );
+
+            } finally {
+                registerButton.disabled = false;
+                registerButton.textContent = "Create Account";
+            }
+        });
+    </script>
+
+</body>
+</html>

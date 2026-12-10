@@ -1,0 +1,585 @@
+
+/* =========================================
+   CARECONNECT - NATURAL WOOD THEME
+   ========================================= */
+
+/* Main Page */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #FAF5ED;
+    color: #44352B;
+    margin: 0;
+    padding: 30px;
+}
+
+h1 {
+    color: #5C3A25;
+    text-align: center;
+}
+
+h2 {
+    color: #795238;
+}
+
+h3 {
+    color: #795238;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   NAVIGATION BAR
+   ========================================= */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #5C3A25;
+    padding: 18px 40px;
+    border-radius: 10px;
+}
+
+.logo {
+    color: white;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 28px;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+}
+
+.nav-links a:hover {
+    color: #E8D5BC;
+}
+
+
+/* =========================================
+   ACTIVITY CARDS
+   ========================================= */
+
+.activity-container {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.activity-card {
+    background-color: #FFFFFF;
+    padding: 20px;
+    border-radius: 12px;
+    width: 250px;
+    box-shadow: 0 3px 10px rgba(92, 58, 37, 0.10);
+    border: 1px solid #E8D5BC;
+}
+
+.activity-card h3 {
+    color: #5C3A25;
+}
+
+.activity-card p {
+    color: #665548;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   HOMEPAGE WELCOME SECTION
+   ========================================= */
+
+.welcome-section {
+    background-color: #E8D5BC;
+    padding: 45px 35px;
+    margin: 30px 0;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.welcome-label {
+    color: #795238;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.welcome-section h2 {
+    color: #5C3A25;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.welcome-section p {
+    max-width: 650px;
+    margin: 15px auto;
+}
+
+
+/* Homepage Explore Button */
+
+.explore-button {
+    display: inline-block;
+    background-color: #8B5E3C;
+    color: white;
+    padding: 12px 24px;
+    margin-top: 15px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.explore-button:hover {
+    background-color: #5C3A25;
+}
+
+
+/* =========================================
+   LOGIN PAGE
+   ========================================= */
+
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 45px 20px;
+}
+
+.login-card {
+    background-color: white;
+    width: 100%;
+    max-width: 420px;
+    padding: 35px;
+    border-radius: 12px;
+    border: 1px solid #E8D5BC;
+    box-shadow: 0 4px 15px rgba(92, 58, 37, 0.10);
+}
+
+.login-card h2 {
+    color: #5C3A25;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.login-card > p {
+    text-align: center;
+    font-size: 15px;
+    color: #665548;
+}
+
+.login-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.login-card label {
+    color: #5C3A25;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.login-card input,
+.login-card select {
+    padding: 12px;
+    border: 1px solid #D6C1A8;
+    border-radius: 6px;
+    font-size: 15px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.login-card button {
+    background-color: #8B5E3C;
+    color: white;
+    padding: 13px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+.login-card button:hover {
+    background-color: #5C3A25;
+}
+
+.login-card .register-link {
+    margin-top: 22px;
+}
+
+.login-card .register-link a,
+.login-card .back-link a {
+    color: #795238;
+    font-weight: bold;
+}
+
+.login-card .back-link {
+    margin-top: 12px;
+}
+
+
+/* =========================================
+   DASHBOARD
+   ========================================= */
+
+.dashboard-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 25px;
+}
+
+.dashboard-heading {
+    background-color: #E8D5BC;
+    padding: 35px;
+    border-radius: 12px;
+    margin-bottom: 35px;
+}
+
+.dashboard-heading h1 {
+    color: #5C3A25;
+    margin: 10px 0;
+}
+
+.dashboard-heading p {
+    color: #665548;
+}
+
+.dashboard-actions h2 {
+    color: #5C3A25;
+    margin-bottom: 20px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.dashboard-card {
+    background-color: #FFFFFF;
+    padding: 25px;
+    border: 1px solid #E8D5BC;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(92, 58, 37, 0.08);
+    transition: 0.3s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(92, 58, 37, 0.14);
+}
+
+.dashboard-card h2,
+.dashboard-card h3 {
+    color: #5C3A25;
+}
+
+.dashboard-card p {
+    color: #665548;
+    line-height: 1.6;
+}
+
+.dashboard-card button {
+    background-color: #8B5E3C;
+    color: white;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.dashboard-card button:hover {
+    background-color: #5C3A25;
+}
+
+
+/* =========================================
+   DASHBOARD BUTTONS
+   IMPORTANT: Keep register-button class
+   ========================================= */
+
+.register-button {
+    display: inline-block;
+    background-color: #8B5E3C;
+    color: white;
+    padding: 11px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+.register-button:hover {
+    background-color: #5C3A25;
+}
+
+
+/* =========================================
+   REGISTRATIONS
+   ========================================= */
+
+#volunteer-registrations,
+#resident-registrations {
+    white-space: pre-line;
+    line-height: 2;
+}
+
+
+/* =========================================
+   MANAGE REGISTRATIONS PAGE
+   ========================================= */
+
+.registrations-page {
+    background: #FAF5ED;
+    color: #44352B;
+}
+
+.registrations-page .navbar {
+    background: #5C3A25;
+    color: white;
+    padding: 20px 5%;
+}
+
+.registrations-page .dashboard-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.registrations-page .dashboard-heading {
+    text-align: center;
+    margin-bottom: 35px;
+    background-color: #E8D5BC;
+}
+
+.registrations-page .dashboard-heading h1 {
+    color: #5C3A25;
+    font-size: 34px;
+}
+
+.registrations-page .dashboard-actions {
+    display: block;
+    margin-bottom: 30px;
+}
+
+.registrations-page .dashboard-actions h2 {
+    background: #5C3A25;
+    color: white;
+    padding: 16px 22px;
+    border-radius: 10px 10px 0 0;
+    margin-bottom: 0;
+}
+
+.registrations-page .dashboard-card {
+    background: white;
+    padding: 25px;
+    border: 1px solid #E8D5BC;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 3px 12px rgba(92, 58, 37, 0.08);
+    line-height: 2.2;
+    white-space: pre-line;
+}
+
+.registrations-page .back-link {
+    margin-top: 25px;
+}
+
+.registrations-page a {
+    color: #795238;
+}
+
+
+/* =========================================
+   ANNOUNCEMENTS
+   ========================================= */
+
+.announcement-banner {
+    background-color: #E8D5BC;
+    padding: 25px;
+    border-radius: 12px;
+    text-align: center;
+    margin: 25px auto;
+    max-width: 900px;
+}
+
+.announcement-banner h1 {
+    color: #5C3A25;
+    margin-bottom: 10px;
+}
+
+.announcement-banner p {
+    color: #795238;
+    margin: 0;
+}
+
+
+/* Announcements Back Link */
+
+#backlink {
+    display: inline-block;
+    background-color: #E8D5BC;
+    color: #5C3A25;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin: 15px;
+    transition: 0.3s;
+}
+
+#backlink:hover {
+    background-color: #D6B995;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+   ========================================= */
+
+@media (max-width: 650px) {
+
+    body {
+        padding: 15px;
+    }
+
+    .navbar {
+        padding: 15px 18px;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .dashboard-container {
+        padding: 0 10px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome-section {
+        padding: 30px 20px;
+    }
+
+    .activity-card {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+/* Fix green headings across CareConnect */
+
+body h1,
+body h2,
+body h3 {
+    color: #5C3A25 !important;
+}
+
+/* About page text headings */
+.about-container h1,
+.about-container h2,
+.about-container h3 {
+    color: #5C3A25 !important;
+}
+
+/* CARECONNECT HOMEPAGE BACKGROUND PHOTO */
+
+.homepage-hero {
+    display: flex;
+    align-items: center;
+    min-height: 420px;
+    padding: 45px;
+    margin: 30px 0;
+    border-radius: 15px;
+
+    background-image:
+        linear-gradient(
+            to right,
+            rgba(250, 245, 237, 0.96) 0%,
+            rgba(250, 245, 237, 0.88) 38%,
+            rgba(250, 245, 237, 0.15) 75%
+        ),
+        url("images/careconnect-home.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.hero-content {
+    max-width: 520px;
+    padding: 15px;
+}
+
+.hero-content h2 {
+    color: #5C3A25;
+}
+
+.hero-content p {
+    color: #5C3A25;
+}
+
+@media (max-width: 750px) {
+    .homepage-hero {
+        min-height: 400px;
+        padding: 20px;
+        background-position: center;
+    }
+}
+
+/* CARECONNECT HOMEPAGE FOOTER */
+
+.site-footer {
+    background-color: #5C3A25;
+    color: #FAF5ED;
+    text-align: center;
+    padding: 35px 20px 20px;
+    margin-top: 45px;
+    border-radius: 12px;
+}
+
+.site-footer h2 {
+    color: #FAF5ED;
+    font-size: 26px;
+    margin-bottom: 12px;
+}
+
+.site-footer p {
+    color: #E8D5BC;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.footer-tagline {
+    color: #D6B48C;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin: 20px 0;
+}
+
+.site-footer .footer-copyright {
+    border-top: 1px solid rgba(255,255,255,0.2);
+    padding-top: 15px;
+    margin-bottom: 0;
+    font-size: 13px;
+}

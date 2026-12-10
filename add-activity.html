@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Activity | CareConnect</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">CareConnect</div>
+        <ul class="nav-links">
+            <li><a href="staff-dashboard.html">Dashboard</a></li>
+            <li><a href="login.html">Logout</a></li>
+        </ul>
+    </nav>
+
+    <main class="login-container">
+        <div class="login-card">
+
+            <h2>Add New Activity</h2>
+            <p>Schedule a new program for residents and volunteers.</p>
+
+            <form id="activityForm">
+
+                <label for="activityName">Activity Name</label>
+                <input type="text" id="activityName"
+                       placeholder="Enter activity name" required>
+
+                <label for="category">Activity Category</label>
+                <select id="category" required>
+                    <option value="">Select category</option>
+                    <option value="Health">Health Session</option>
+                    <option value="Games">Indoor Games</option>
+                    <option value="Music">Music Program</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <label for="date">Activity Date</label>
+                <input type="date" id="date" required>
+
+                <label for="time">Activity Time</label>
+                <input type="time" id="time" required>
+
+                <label for="location">Activity Location</label>
+                <input type="text" id="location"
+                       placeholder="Enter activity location" required>
+
+                <label for="description">Activity Description</label>
+                <textarea id="description" rows="4"
+                          placeholder="Describe the activity"
+                          required></textarea>
+
+                <button type="submit">Add Activity</button>
+
+            </form>
+
+            <p class="back-link">
+                <a href="staff-dashboard.html">Back to Dashboard</a>
+            </p>
+
+        </div>
+    </main>
+
+    <script>
+
+        // Set today's date as the minimum date
+        const dateInput = document.getElementById("date");
+
+        const today = new Date();
+        const localToday = new Date(
+            today.getTime() - today.getTimezoneOffset() * 60000
+        ).toISOString().split("T")[0];
+
+        dateInput.min = localToday;
+
+        // Save new activity
+        document.getElementById("activityForm")
+        .addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            const activity = {
+                id: Date.now(),
+                name: document.getElementById("activityName").value.trim(),
+                category: document.getElementById("category").value,
+                date: dateInput.value,
+                time: document.getElementById("time").value,
+                location: document.getElementById("location").value.trim(),
+                description: document.getElementById("description").value.trim()
+            };
+
+            if (activity.date < localToday) {
+                alert("Please select today or a future date.");
+                return;
+            }
+            try {
+    const response = await fetch("/add-activity", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/x-www-form-urlencoded"
+        },
+        body: new URLSearchParams({
+            activityName: activity.name,
+            category: activity.category,
+            date: activity.date,
+            time: activity.time,
+            location: activity.location,
+            description: activity.description
+        })
+    });
+
+    const message = await response.text();
+
+    if (!response.ok || !message.toLowerCase().includes("successfully")) {
+        alert("Database error: " + message);
+        return;
+    }
+
+} catch (error) {
+    alert("Could not connect to the server. Please try again.");
+    return;
+}
+
+            let activities = JSON.parse(
+                localStorage.getItem("careConnectActivities") || "[]"
+            );
+
+            activities.push(activity);
+
+            localStorage.setItem(
+                "careConnectActivities",
+                JSON.stringify(activities)
+            );
+
+            alert("Activity added successfully!");
+
+            document.getElementById("activityForm").reset();
+
+        });
+
+    </script>
+
+</body>
+</html>

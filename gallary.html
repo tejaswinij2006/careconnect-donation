@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery | CareConnect</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .gallery-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .gallery-heading {
+            text-align: center;
+            margin-bottom: 10px;
+            color: #234b45;
+        }
+
+        .gallery-description {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #555;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 22px;
+        }
+
+        .gallery-item {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-item p {
+            text-align: center;
+            padding: 12px;
+            margin: 0;
+            font-weight: 500;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">CareConnect</div>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="activities.html">Activities</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="login.html">Login</a></li>
+        </ul>
+    </nav>
+
+    <main class="gallery-container">
+
+        <h1 class="gallery-heading">Our Gallery</h1>
+
+        <p class="gallery-description">
+            A glimpse of activities, celebrations and memorable moments
+            at our old-age home.
+        </p>
+
+        <div class="gallery-grid">
+
+            <div class="gallery-item">
+                <img src="https://tse2.mm.bing.net/th/id/OIP.qNagn5DYac49udSmuuUfOgHaE7?r=0&pid=Api&h=220&P=0" alt="Yoga activity">
+                <p>Yoga and Wellness</p>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://tse2.mm.bing.net/th/id/OIP.BCbIFwSwRzH9XNTZjm1IYgHaEz?r=0&pid=Api&h=220&P=0" alt="Health awareness session">
+                <p>Health Awareness</p>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://tse4.mm.bing.net/th/id/OIP.xkg5x3Qc_mu0xXqR9CjoRgHaEK?r=0&pid=Api&h=220&P=0" alt="Birthday Celebration">
+                <p>Birthday Celebrations</p>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://uwce.org/wp-content/uploads/2024/07/food-aid-volunteers-provide-for-needy-2024-01-05-20-29-03-utc-scaled.jpg" alt="Volunteers helping residents">
+                <p>Volunteer Activities</p>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.squarespace-cdn.com/content/v1/59954067bebafbb309508e10/1524192960504-54NVUE46P6YJI1XP3M5Q/GWL_1500.jpg" alt="Indoor games">
+                <p>Games and Recreation</p>
+            </div>
+
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1758691031028-bf4928a640b4?q=80&w=1032&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+alt="Community gathering">
+                <p>Community Gatherings</p>
+            </div>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

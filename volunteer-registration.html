@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Volunteer Registration | CareConnect</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2>CareConnect</h2>
+    </nav>
+
+    <main class="login-container">
+        <div class="login-card">
+
+            <h2>Volunteer Registration</h2>
+            <p>Register to participate in activities at the old-age home.</p>
+
+            <form action="/volunteer-register" method="post">
+
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" required>
+
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required>
+
+                <label for="activity">Select Activity and Date</label>
+                <select id="activity" name="activity" required>
+                    <option value="">Loading activities...</option>
+                </select>
+
+                <input type="hidden" id="activity-date" name="date">
+
+                <button type="submit">Submit Registration</button>
+
+            </form>
+
+            <p class="back-link">
+                <a href="volunteer-dashboard.html">Back to Dashboard</a>
+            </p>
+
+        </div>
+    </main>
+
+    <script>
+        async function loadActivities() {
+            const dropdown = document.getElementById("activity");
+
+            try {
+                const response = await fetch("/activities");
+
+                if (!response.ok) {
+                    throw new Error("Could not load activities");
+                }
+
+                const activities = await response.json();
+
+                dropdown.innerHTML =
+                    '<option value="">Choose an activity</option>';
+
+                if (activities.length === 0) {
+                    dropdown.innerHTML =
+                        '<option value="">No activities available</option>';
+                    return;
+                }
+
+                activities.forEach(activity => {
+                    const option = document.createElement("option");
+
+                    option.value = activity.title;
+
+                    option.textContent =
+                        `${activity.title} — ${activity.activity_date} — ${activity.activity_time}`;
+
+                    option.dataset.date = activity.activity_date;
+
+                    dropdown.appendChild(option);
+                });
+
+            } catch (error) {
+                dropdown.innerHTML =
+                    '<option value="">Unable to load activities</option>';
+
+                console.error(error);
+            }
+        }
+
+        document.getElementById("activity").addEventListener("change", function () {
+            const selectedOption = this.options[this.selectedIndex];
+
+            document.getElementById("activity-date").value =
+                selectedOption.dataset.date || "";
+        });
+
+        loadActivities();
+    </script>
+
+</body>
+</html>

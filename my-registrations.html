@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Registrations | CareConnect</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .back-link {
+            display: inline-block;
+            margin: 20px 0;
+            padding: 10px 18px;
+            background-color: #dff3df;
+            color: #245c35;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .back-link:hover {
+            background-color: #c8e8c8;
+        }
+
+        .registration-card {
+            background: #ffffff;
+            padding: 18px;
+            margin: 15px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .registration-card h3 {
+            margin-top: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">CareConnect</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <h1>My Registrations</h1>
+
+        <a id="backlink" class="back-link"
+           href="resident-dashboard.html">
+            ← Back to Resident Dashboard
+        </a>
+
+        <div id="registrationsList">
+            <p>Loading your registrations...</p>
+        </div>
+    </main>
+
+    <script>
+        // Identify the user role from the URL
+        const params = new URLSearchParams(window.location.search);
+
+        const view = (
+            params.get("role") ||
+            params.get("view") ||
+            "resident"
+        ).toLowerCase();
+
+        // Set the correct dashboard link
+        const backLink = document.getElementById("backlink");
+
+        if (view === "volunteer") {
+            backLink.href = "volunteer-dashboard.html";
+            backLink.textContent = "← Back to Volunteer Dashboard";
+        }
+        else if (view === "staff") {
+            backLink.href = "staff-dashboard.html";
+            backLink.textContent = "← Back to Staff Dashboard";
+        }
+        else {
+            backLink.href = "resident-dashboard.html";
+            backLink.textContent = "← Back to Resident Dashboard";
+        }
+
+        // Load registrations
+        async function loadRegistrations() {
+            const container = document.getElementById("registrationsList");
+
+            try {
+                const response = await fetch("/registrations");
+
+                if (!response.ok) {
+                    throw new Error("Unable to load registrations");
+                }
+
+                const registrations = await response.json();
+
+                // Show registrations for the selected role
+                const userRegistrations = registrations.filter(
+                    registration =>
+                        (registration.role || "").toLowerCase() === view
+                );
+
+                container.innerHTML = "";
+
+                if (userRegistrations.length === 0) {
+                    container.innerHTML =
+                        "<p>No registrations found.</p>";
+                    return;
+                }
+
+                userRegistrations.forEach(registration => {
+                    const card = document.createElement("div");
+                    card.className = "registration-card";
+
+                    const activityName =
+                        registration.activity ||
+                        registration.activity_name ||
+                        registration.title ||
+                        "Activity";
+
+                    const activityDate =
+                        registration.date ||
+                        registration.activity_date ||
+                        "Date not available";
+
+                    const status =
+                        registration.status || "Registered";
+
+                    card.innerHTML = `
+                        <h3>${escapeHTML(activityName)}</h3>
+                        <p><strong>Date:</strong>
+                            ${escapeHTML(activityDate)}</p>
+                        <p><strong>Status:</strong>
+                            ${escapeHTML(status)}</p>
+                    `;
+
+                    container.appendChild(card);
+                });
+
+            } catch (error) {
+                console.error("Error loading registrations:", error);
+
+                container.innerHTML =
+                    "<p>Unable to load registrations. Please try again.</p>";
+            }
+        }
+
+        // Safely display text received from the server
+        function escapeHTML(value) {
+            return String(value).replace(/[&<>"']/g, character => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            })[character]);
+        }
+
+        loadRegistrations();
+    </script>
+
+</body>
+</html>

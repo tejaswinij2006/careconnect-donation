@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity Registration | CareConnect</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">CareConnect</div>
+        <ul class="nav-links">
+            <li><a id="activitiesLink" href="activities.html">Activities</a></li>
+            <li><a href="login.html">Logout</a></li>
+        </ul>
+    </nav>
+
+    <main class="login-container">
+        <div class="login-card">
+
+            <h2>Activity Registration</h2>
+            <p>Choose an activity and submit your registration.</p>
+
+            <form action="/activity-register" method="post">
+                <input type="hidden" id="activityId" name="activity_id">
+                <label for="role">Registering As</label>
+                <select id="role" name="role" required>
+                    <option value="">Choose your role</option>
+                    <option value="Resident">Resident</option>
+                    <option value="Volunteer">Volunteer</option>
+                </select>
+
+                <label for="activity">Select Activity</label>
+                <select id="activity" name="activity" required>
+                    <option value="">Loading activities...</option>
+                </select>
+
+                <label>Activity Date</label>
+                <input type="text" id="dateDisplay"
+                       placeholder="Select an activity first" readonly>
+                <input type="hidden" id="date" name="date">
+
+                <label>Activity Time</label>
+                <input type="text" id="timeDisplay"
+                       placeholder="Select an activity first" readonly>
+                <input type="hidden" id="time" name="time">
+
+                <label for="message">Additional Information (Optional)</label>
+                <textarea id="message" name="message"
+                          rows="4"
+                          placeholder="Enter any additional information"></textarea>
+
+                <button type="submit">Submit Registration</button>
+
+            </form>
+
+            <p class="back-link">
+                <a id="backToActivities" href="activities.html">← Back to Activities</a>
+            </p>
+
+        </div>
+    </main>
+
+    <script>
+        const activitySelect = document.getElementById("activity");
+        const dateDisplay = document.getElementById("dateDisplay");
+        const timeDisplay = document.getElementById("timeDisplay");
+        const params = new URLSearchParams(window.location.search);
+        const view = params.get("view") || "resident";
+
+        const dashboardPages = {
+            resident: "resident-dashboard.html",
+            volunteer: "volunteer-dashboard.html"
+};
+
+const activitiesUrl = "activities.html?view=" + view;
+
+document.getElementById("activitiesLink").href = activitiesUrl;
+document.getElementById("backToActivities").href = activitiesUrl;
+
+// Automatically select the correct registration role
+const roleSelect = document.getElementById("role");
+
+if (view === "resident") {
+    roleSelect.value = "Resident";
+} else if (view === "volunteer") {
+    roleSelect.value = "Volunteer";
+}
+        const dateInput = document.getElementById("date");
+        const timeInput = document.getElementById("time");
+    
+        let activities = [];
+    
+        async function loadActivities() {
+            try {
+                const response = await fetch("/activities");
+    
+                if (!response.ok) {
+                    throw new Error("Could not load activities");
+                }
+    
+                activities = await response.json();
+    
+                activitySelect.innerHTML =
+                    '<option value="">Choose an activity</option>';
+    
+                activities.forEach(activity => {
+                    const option = document.createElement("option");
+                    option.value = String(activity.activity_id);
+                    option.textContent = activity.title;
+                    activitySelect.appendChild(option);
+                });
+    
+                const params = new URLSearchParams(window.location.search);
+                const activityId = params.get("id");
+    
+                if (activityId) {
+                    activitySelect.value = activityId;
+                    updateActivityDetails();
+                }
+    
+            } catch (error) {
+                activitySelect.innerHTML =
+                    '<option value="">Unable to load activities</option>';
+                console.error(error);
+            }
+        }
+    
+        function updateActivityDetails() {
+            const selected = activities.find(
+                activity =>
+                    String(activity.activity_id) === activitySelect.value
+            );
+            document.getElementById("activityId").value=activitySelect.value;
+    
+            if (!selected) {
+                dateDisplay.value = "";
+                timeDisplay.value = "";
+                dateInput.value = "";
+                timeInput.value = "";
+                return;
+            }
+    
+            dateDisplay.value = selected.activity_date;
+            timeDisplay.value = selected.activity_time;
+            dateInput.value = selected.activity_date;
+            timeInput.value = selected.activity_time;
+        }
+    
+        activitySelect.addEventListener("change", updateActivityDetails);
+    
+        loadActivities();
+    </script>
+
+</body>
+</html>

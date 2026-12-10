@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Registrations | CareConnect</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="registrations-page">
+
+    <nav class="navbar">
+        <div class="logo">CareConnect</div>
+        <ul class="nav-links">
+            <li><a href="staff-dashboard.html">Dashboard</a></li>
+            <li><a href="login.html">Logout</a></li>
+        </ul>
+    </nav>
+
+    <main class="dashboard-container">
+
+        <section class="dashboard-heading">
+            <p class="welcome-label">STAFF PORTAL</p>
+            <h1>Manage Registrations</h1>
+            <p>View resident and volunteer participation details.</p>
+        </section>
+
+        <section class="dashboard-actions">
+            <h2>Volunteer Registrations</h2>
+
+            <div class="dashboard-card">
+                <div id="volunteer-registrations">
+                    Loading registrations...
+                </div>
+            </div>
+
+            <h2 style="margin-top: 30px;">Resident Participation Registrations</h2>
+
+            <div class="dashboard-card">
+                <div id="resident-registrations">
+                    Loading registrations...
+                </div>
+            </div>
+
+        </section>
+
+        <p class="back-link">
+            <a href="staff-dashboard.html">Back to Dashboard</a>
+        </p>
+
+    </main>
+    <script>
+        async function loadRegistrations() {
+            const volunteerContainer =
+                document.getElementById("volunteer-registrations");
+        
+            const residentContainer =
+                document.getElementById("resident-registrations");
+        
+            try {
+                const response = await fetch("/registrations");
+        
+                if (!response.ok) {
+                    throw new Error("Unable to fetch registrations");
+                }
+        
+                const records = await response.json();
+        
+                volunteerContainer.innerHTML = "";
+                residentContainer.innerHTML = "";
+        
+                function displayRecords(container, items) {
+        
+                    if (items.length === 0) {
+                        container.textContent = "No registrations available yet.";
+                        return;
+                    }
+        
+                    items.forEach(record => {
+        
+                        const card = document.createElement("div");
+                        card.className = "registration-record";
+        
+                        const details = [
+                            ["Registration ID", record.registration_id],
+                            ["Activity", record.activity_title],
+                            ["Date", record.activity_date],
+                            ["Time", record.activity_time],
+                            ["Location", record.location],
+                            ["Status", record.status],
+                            ["Registered At", record.registered_at],
+                            ["Additional Information", record.message]
+                        ];
+        
+                        details.forEach(([label, value]) => {
+                            const p = document.createElement("p");
+                            p.textContent = label + ": " + (value || "Not provided");
+                            card.appendChild(p);
+                        });
+        
+                        container.appendChild(card);
+                    });
+                }
+        
+                const volunteers = records.filter(
+                    r => (r.role || "").toLowerCase() === "volunteer"
+                );
+        
+                const residents = records.filter(
+                    r => (r.role || "").toLowerCase() === "resident"
+                );
+        
+                displayRecords(volunteerContainer, volunteers);
+                displayRecords(residentContainer, residents);
+        
+            } catch (error) {
+                console.error(error);
+        
+                volunteerContainer.textContent =
+                    "Unable to load volunteer registrations.";
+        
+                residentContainer.textContent =
+                    "Unable to load resident registrations.";
+            }
+        }
+        
+        loadRegistrations();
+        </script>
+</body>
+</html>

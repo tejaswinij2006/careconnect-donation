@@ -1,0 +1,218 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Announcements | CareConnect</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Announcement Banner */
+
+        .announcement-banner {
+            background-color: #E8D5BC;
+            padding: 30px;
+            margin: 25px 0;
+            border-radius: 12px;
+            border: 1px solid #D6B995;
+        }
+
+        .announcement-banner h1 {
+            color: #5C3A25;
+            margin: 0 0 10px;
+        }
+
+        .announcement-banner p {
+            color: #795238;
+            margin: 0;
+            font-size: 16px;
+        }
+
+        /* Back to Dashboard */
+
+        .back-link {
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        #backlink {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 24px;
+            background-color: #C49A6C;
+            color: #44352B;
+            text-decoration: none;
+            font-weight: 600;
+            border: 1px solid #B78B5C;
+            border-radius: 10px;
+            transition: 0.3s ease;
+        }
+
+        #backlink:hover {
+            background-color: #8B5E3C;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="logo">CareConnect</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="login.html">Logout</a></li>
+        </ul>
+    </nav>
+
+    <main class="dashboard-container">
+
+        <!-- Announcement Banner -->
+
+        <div class="announcement-banner">
+            <h1>Announcements</h1>
+            <p>
+                Stay informed about the latest activities, updates
+                and important announcements from Care Connect.
+            </p>
+        </div>
+
+        <!-- Announcements List -->
+
+        <section class="dashboard-actions" id="announcements-list">
+            <p>Loading announcements...</p>
+        </section>
+
+        <!-- Back to Dashboard -->
+
+        <p class="back-link">
+            <a id="backlink" href="resident-dashboard.html">
+                <span>←</span> Back to Resident Dashboard
+            </a>
+        </p>
+
+    </main>
+
+    <script>
+
+        // Identify the user role
+
+        const params = new URLSearchParams(window.location.search);
+
+        const view = (
+            params.get("role") ||
+            params.get("view") ||
+            "resident"
+        ).toLowerCase();
+
+        // Set the correct dashboard link
+
+        const backLink = document.getElementById("backlink");
+
+        if (view === "volunteer") {
+
+            backLink.href = "volunteer-dashboard.html";
+            backLink.innerHTML =
+                "<span>←</span> Back to Volunteer Dashboard";
+
+        } else if (view === "staff") {
+
+            backLink.href = "staff-dashboard.html";
+            backLink.innerHTML =
+                "<span>←</span> Back to Staff Dashboard";
+
+        } else {
+
+            backLink.href = "resident-dashboard.html";
+            backLink.innerHTML =
+                "<span>←</span> Back to Resident Dashboard";
+        }
+
+        // Load announcements
+
+        fetch("announcements.txt")
+            .then(response => {
+
+                if (!response.ok) {
+                    throw new Error("Unable to load announcements");
+                }
+
+                return response.text();
+            })
+
+            .then(data => {
+
+                const container =
+                    document.getElementById("announcements-list");
+
+                container.innerHTML = "";
+
+                const records = data.trim().split("\n");
+
+                records.forEach(record => {
+
+                    if (record.trim() === "") return;
+
+                    const parts = record.split("|");
+
+                    const card = document.createElement("div");
+                    card.className = "dashboard-card";
+
+                    const dateParts = (parts[1] || "").trim().split("-");
+
+                    const months = [
+                        "January", "February", "March", "April",
+                        "May", "June", "July", "August",
+                        "September", "October", "November", "December"
+                    ];
+
+                    const formattedDate = dateParts.length === 3 &&
+                        Number(dateParts[1]) >= 1 &&
+                        Number(dateParts[1]) <= 12
+                        ? dateParts[2] + " " +
+                          months[Number(dateParts[1]) - 1] +
+                          " " + dateParts[0]
+                        : parts[1] || "";
+
+                    const heading = document.createElement("h3");
+                    heading.textContent = parts[0] || "";
+
+                    const date = document.createElement("p");
+                    date.innerHTML = "<strong>Date:</strong> ";
+                    date.append(document.createTextNode(formattedDate));
+
+                    const message = document.createElement("p");
+                    message.textContent = parts[2] || "";
+
+                    card.appendChild(heading);
+                    card.appendChild(date);
+                    card.appendChild(message);
+
+                    container.appendChild(card);
+
+                });
+
+                if (container.innerHTML === "") {
+                    container.innerHTML =
+                        "<p>No announcements available.</p>";
+                }
+
+            })
+
+            .catch(error => {
+
+                console.error("Error loading announcements:", error);
+
+                document.getElementById("announcements-list").innerHTML =
+                    "<p>Unable to load announcements.</p>";
+
+            });
+
+    </script>
+
+</body>
+</html>
