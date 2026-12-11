@@ -43,7 +43,7 @@ System.getenv("DB_PASSWORD");
         testDatabaseConnection();
 
         HttpServer server = HttpServer.create(
-            new InetSocketAddress(8080), 0
+            new InetSocketAddress(Integer.parseInt(System.getenv().getOrDefault("PORT", "8080"))), 0
         );
 
         server.createContext("/", exchange -> {
