@@ -34,9 +34,8 @@ private static final String DB_PASSWORD =
 System.getenv("DB_PASSWORD");
 
     // WEBSITE FOLDER
-    private static final Path WEBSITE_FOLDER = Path.of(
-        "C:/Users/yasha/OneDrive/Documents/OldAgeHomePortal"
-    ).toAbsolutePath().normalize();
+   private static final Path WEBSITE_FOLDER =
+        Path.of(System.getProperty("user.dir")).toAbsolutePath().normalize();
 
     public static void main(String[] args) throws IOException {
 
