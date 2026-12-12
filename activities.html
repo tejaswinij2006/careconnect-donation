@@ -80,192 +80,138 @@
 
     </main>
 
-    <script>
+<script>
+    const API_URL = "https://careconnect-donation.onrender.com";
 
-        const params = new URLSearchParams(window.location.search);
-        const view = params.get("view") || params.get("role") || "resident";
+    const params = new URLSearchParams(window.location.search);
+    const view = params.get("view") || params.get("role") || "resident";
 
-        const backLink = document.getElementById("backlink");
+    const backLink = document.getElementById("backlink");
 
-        if (view === "staff") {
+    if (view === "staff") {
+        backLink.href = "staff-dashboard.html";
+        backLink.innerHTML = "<span>←</span> Back to Staff Dashboard";
+    } else if (view === "volunteer") {
+        backLink.href = "volunteer-dashboard.html";
+        backLink.innerHTML = "<span>←</span> Back to Volunteer Dashboard";
+    } else {
+        backLink.href = "resident-dashboard.html";
+        backLink.innerHTML = "<span>←</span> Back to Resident Dashboard";
+    }
 
-            backLink.href = "staff-dashboard.html";
-            backLink.innerHTML =
-                "<span>←</span> Back to Staff Dashboard";
+    const isStaff = view === "staff";
 
-        } else if (view === "volunteer") {
+    async function loadActivities() {
+        const container = document.getElementById("activities-list");
+        container.textContent = "Loading activities...";
 
-            backLink.href = "volunteer-dashboard.html";
-            backLink.innerHTML =
-                "<span>←</span> Back to Volunteer Dashboard";
+        try {
+            const response = await fetch(API_URL + "/activities");
 
-        } else {
-
-            backLink.href = "resident-dashboard.html";
-            backLink.innerHTML =
-                "<span>←</span> Back to Resident Dashboard";
-
-        }
-
-        const isStaff = view === "staff";
-
-        // LOAD ACTIVITIES
-        async function loadActivities() {
-
-            const container =
-                document.getElementById("activities-list");
-
-            try {
-
-                const response = await fetch("/activities");
-
-                if (!response.ok) {
-                    throw new Error("Could not load activities");
-                }
-
-                const activities = await response.json();
-
-                container.innerHTML = "";
-
-                if (activities.length === 0) {
-
-                    container.textContent =
-                        "No activities available.";
-
-                    return;
-                }
-
-                activities.forEach(activity => {
-
-                    const card = document.createElement("div");
-                    card.className = "dashboard-card";
-
-                    const title = document.createElement("h3");
-                    title.textContent = activity.title;
-
-                    card.appendChild(title);
-
-                    const details = [
-                        "Category: " + activity.category,
-                        "Date: " + activity.activity_date,
-                        "Time: " + activity.activity_time,
-                        "Location: " + activity.location,
-                        activity.description || ""
-                    ];
-
-                    details.forEach(detail => {
-
-                        const p = document.createElement("p");
-                        p.textContent = detail;
-
-                        card.appendChild(p);
-
-                    });
-
-                    // STAFF DELETE BUTTON
-                    if (isStaff) {
-
-                        const deleteButton =
-                            document.createElement("button");
-
-                        deleteButton.type = "button";
-                        deleteButton.className = "delete-button";
-                        deleteButton.textContent = "Delete Activity";
-
-                        deleteButton.addEventListener("click", function () {
-
-                            deleteActivity(activity.activity_id);
-
-                        });
-
-                        card.appendChild(deleteButton);
-
-                    } else {
-
-                        // RESIDENT AND VOLUNTEER REGISTRATION
-                        const link = document.createElement("a");
-
-                        link.href =
-                            "activity-registration.html?id=" +
-                            encodeURIComponent(activity.activity_id) +
-                            "&view=" +
-                            encodeURIComponent(view);
-
-                        link.className = "register-button";
-                        link.textContent = "Register to Participate";
-
-                        card.appendChild(link);
-
-                    }
-
-                    container.appendChild(card);
-
-                });
-
-            } catch (error) {
-
-                container.textContent =
-                    "Unable to load activities. Please try again.";
-
-                console.error(error);
-
+            if (!response.ok) {
+                throw new Error("Could not load activities");
             }
-        }
 
-        // DELETE ACTIVITY FROM MYSQL
-        async function deleteActivity(activityId) {
+            const activities = await response.json();
+            container.innerHTML = "";
 
-            const confirmation = confirm(
-                "Are you sure you want to delete this activity?"
-            );
-
-            if (!confirmation) {
+            if (activities.length === 0) {
+                container.textContent = "No activities available.";
                 return;
             }
 
-            try {
+            activities.forEach(activity => {
+                const card = document.createElement("div");
+                card.className = "dashboard-card";
 
-                const response = await fetch("/delete-activity", {
+                const title = document.createElement("h3");
+                title.textContent = activity.title;
+                card.appendChild(title);
 
-                    method: "POST",
+                const details = [
+                    "Category: " + activity.category,
+                    "Date: " + activity.activity_date,
+                    "Time: " + activity.activity_time,
+                    "Location: " + activity.location,
+                    activity.description || ""
+                ];
 
-                    headers: {
-                        "Content-Type":
-                            "application/x-www-form-urlencoded"
-                    },
-
-                    body: "id=" + encodeURIComponent(activityId)
-
+                details.forEach(detail => {
+                    const p = document.createElement("p");
+                    p.textContent = detail;
+                    card.appendChild(p);
                 });
 
-                const message = await response.text();
+                if (isStaff) {
+                    const deleteButton = document.createElement("button");
+                    deleteButton.type = "button";
+                    deleteButton.className = "delete-button";
+                    deleteButton.textContent = "Delete Activity";
 
-                if (!response.ok) {
+                    deleteButton.addEventListener("click", function () {
+                        deleteActivity(activity.activity_id);
+                    });
 
-                    alert(message);
-                    return;
+                    card.appendChild(deleteButton);
+                } else {
+                    const link = document.createElement("a");
 
+                    link.href =
+                        "activity-registration.html?id=" +
+                        encodeURIComponent(activity.activity_id) +
+                        "&view=" + encodeURIComponent(view);
+
+                    link.className = "register-button";
+                    link.textContent = "Register to Participate";
+
+                    card.appendChild(link);
                 }
 
-                alert("Activity deleted successfully!");
+                container.appendChild(card);
+            });
 
-                // Refresh activity list
-                loadActivities();
-
-            } catch (error) {
-
-                console.error("Delete error:", error);
-
-                alert(
-                    "Unable to delete activity. Please try again."
-                );
-
-            }
+        } catch (error) {
+            container.textContent =
+                "Unable to load activities. Please try again.";
+            console.error("Activity loading error:", error);
         }
+    }
 
-        loadActivities();
+    async function deleteActivity(activityId) {
+        const confirmation = confirm(
+            "Are you sure you want to delete this activity?"
+        );
 
-    </script>
+        if (!confirmation) return;
+
+        try {
+            const response = await fetch(API_URL + "/delete-activity", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                body: "id=" + encodeURIComponent(activityId)
+            });
+
+            const message = await response.text();
+
+            if (!response.ok) {
+                alert(message);
+                return;
+            }
+
+            alert("Activity deleted successfully!");
+            loadActivities();
+
+        } catch (error) {
+            console.error("Delete error:", error);
+            alert("Unable to delete activity. Please try again.");
+        }
+    }
+
+    loadActivities();
+</script>
+
 
 </body>
 </html>
