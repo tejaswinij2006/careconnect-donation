@@ -59,109 +59,101 @@
         </div>
     </main>
 
-    <script>
-        // Identify the user role from the URL
-        const params = new URLSearchParams(window.location.search);
+   
+<script>
+    const API_URL = "https://careconnect-donation.onrender.com";
 
-        const view = (
-            params.get("role") ||
-            params.get("view") ||
-            "resident"
-        ).toLowerCase();
+    const params = new URLSearchParams(window.location.search);
 
-        // Set the correct dashboard link
-        const backLink = document.getElementById("backlink");
+    const view = (
+        params.get("role") ||
+        params.get("view") ||
+        "resident"
+    ).toLowerCase();
 
-        if (view === "volunteer") {
-            backLink.href = "volunteer-dashboard.html";
-            backLink.textContent = "← Back to Volunteer Dashboard";
-        }
-        else if (view === "staff") {
-            backLink.href = "staff-dashboard.html";
-            backLink.textContent = "← Back to Staff Dashboard";
-        }
-        else {
-            backLink.href = "resident-dashboard.html";
-            backLink.textContent = "← Back to Resident Dashboard";
-        }
+    const backLink = document.getElementById("backlink");
 
-        // Load registrations
-        async function loadRegistrations() {
-            const container = document.getElementById("registrationsList");
+    if (view === "volunteer") {
+        backLink.href = "volunteer-dashboard.html";
+        backLink.textContent = "← Back to Volunteer Dashboard";
+    } else if (view === "staff") {
+        backLink.href = "staff-dashboard.html";
+        backLink.textContent = "← Back to Staff Dashboard";
+    } else {
+        backLink.href = "resident-dashboard.html";
+        backLink.textContent = "← Back to Resident Dashboard";
+    }
 
-            try {
-                const response = await fetch("/registrations");
+    async function loadRegistrations() {
+        const container = document.getElementById("registrationsList");
+        container.textContent = "Loading your registrations...";
 
-                if (!response.ok) {
-                    throw new Error("Unable to load registrations");
-                }
+        try {
+            const response = await fetch(API_URL + "/registrations");
 
-                const registrations = await response.json();
+            if (!response.ok) {
+                throw new Error("Unable to load registrations");
+            }
 
-                // Show registrations for the selected role
-                const userRegistrations = registrations.filter(
-                    registration =>
-                        (registration.role || "").toLowerCase() === view
-                );
+            const registrations = await response.json();
 
-                container.innerHTML = "";
+            const userRegistrations = registrations.filter(
+                registration =>
+                    (registration.role || "").toLowerCase() === view
+            );
 
-                if (userRegistrations.length === 0) {
-                    container.innerHTML =
-                        "<p>No registrations found.</p>";
-                    return;
-                }
+            container.innerHTML = "";
 
-                userRegistrations.forEach(registration => {
-                    const card = document.createElement("div");
-                    card.className = "registration-card";
+            if (userRegistrations.length === 0) {
+                container.textContent = "No registrations found.";
+                return;
+            }
 
-                    const activityName =
-                        registration.activity ||
-                        registration.activity_name ||
-                        registration.title ||
-                        "Activity";
+            userRegistrations.forEach(registration => {
+                const card = document.createElement("div");
+                card.className = "registration-card";
 
-                    const activityDate =
-                        registration.date ||
-                        registration.activity_date ||
-                        "Date not available";
+                const title = document.createElement("h3");
+                title.textContent =
+                    registration.activity_title ||
+                    registration.activity ||
+                    registration.activity_name ||
+                    registration.title ||
+                    "Activity";
 
-                    const status =
-                        registration.status || "Registered";
+                card.appendChild(title);
 
-                    card.innerHTML = `
-                        <h3>${escapeHTML(activityName)}</h3>
-                        <p><strong>Date:</strong>
-                            ${escapeHTML(activityDate)}</p>
-                        <p><strong>Status:</strong>
-                            ${escapeHTML(status)}</p>
-                    `;
+                const details = [
+                    ["Date", registration.activity_date || registration.date || "Not available"],
+                    ["Time", registration.activity_time || "Not available"],
+                    ["Location", registration.location || "Not available"],
+                    ["Status", registration.status || "Registered"]
+                ];
 
-                    container.appendChild(card);
+                details.forEach(([label, value]) => {
+                    const p = document.createElement("p");
+                    const strong = document.createElement("strong");
+
+                    strong.textContent = label + ": ";
+                    p.appendChild(strong);
+                    p.appendChild(document.createTextNode(value));
+
+                    card.appendChild(p);
                 });
 
-            } catch (error) {
-                console.error("Error loading registrations:", error);
+                container.appendChild(card);
+            });
 
-                container.innerHTML =
-                    "<p>Unable to load registrations. Please try again.</p>";
-            }
+        } catch (error) {
+            console.error("Registration loading error:", error);
+            container.textContent =
+                "Unable to load registrations. Please try again.";
         }
+    }
 
-        // Safely display text received from the server
-        function escapeHTML(value) {
-            return String(value).replace(/[&<>"']/g, character => ({
-                "&": "&amp;",
-                "<": "&lt;",
-                ">": "&gt;",
-                '"': "&quot;",
-                "'": "&#39;"
-            })[character]);
-        }
+    loadRegistrations();
+</script>
 
-        loadRegistrations();
-    </script>
 
 </body>
 </html>
