@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -22,8 +23,10 @@
             <h2>Activity Registration</h2>
             <p>Choose an activity and submit your registration.</p>
 
-           <form id="activityRegistrationForm">
+            <form id="activityRegistrationForm">
+
                 <input type="hidden" id="activityId" name="activity_id">
+
                 <label for="role">Registering As</label>
                 <select id="role" name="role" required>
                     <option value="">Choose your role</option>
@@ -36,12 +39,12 @@
                     <option value="">Loading activities...</option>
                 </select>
 
-                <label>Activity Date</label>
+                <label for="dateDisplay">Activity Date</label>
                 <input type="text" id="dateDisplay"
                        placeholder="Select an activity first" readonly>
                 <input type="hidden" id="date" name="date">
 
-                <label>Activity Time</label>
+                <label for="timeDisplay">Activity Time</label>
                 <input type="text" id="timeDisplay"
                        placeholder="Select an activity first" readonly>
                 <input type="hidden" id="time" name="time">
@@ -51,147 +54,272 @@
                           rows="4"
                           placeholder="Enter any additional information"></textarea>
 
-                <button type="submit">Submit Registration</button>
+                <button type="submit" id="submitButton">
+                    Submit Registration
+                </button>
 
             </form>
 
             <p class="back-link">
-                <a id="backToActivities" href="activities.html">← Back to Activities</a>
+                <a id="backToActivities" href="activities.html">
+                    ← Back to Activities
+                </a>
             </p>
 
         </div>
     </main>
 
     <script>
-        const activitySelect = document.getElementById("activity");
-        const dateDisplay = document.getElementById("dateDisplay");
-        const timeDisplay = document.getElementById("timeDisplay");
-        const params = new URLSearchParams(window.location.search);
-        const view = params.get("view") || "resident";
+        const API_URL = "https://careconnect-donation.onrender.com";
 
-        const dashboardPages = {
-            resident: "resident-dashboard.html",
-            volunteer: "volunteer-dashboard.html"
-};
+        const activitySelect =
+            document.getElementById("activity");
 
-const activitiesUrl = "activities.html?view=" + view;
+        const dateDisplay =
+            document.getElementById("dateDisplay");
 
-document.getElementById("activitiesLink").href = activitiesUrl;
-document.getElementById("backToActivities").href = activitiesUrl;
+        const timeDisplay =
+            document.getElementById("timeDisplay");
 
-// Automatically select the correct registration role
-const roleSelect = document.getElementById("role");
+        const dateInput =
+            document.getElementById("date");
 
-if (view === "resident") {
-    roleSelect.value = "Resident";
-} else if (view === "volunteer") {
-    roleSelect.value = "Volunteer";
-}
-        const dateInput = document.getElementById("date");
-        const timeInput = document.getElementById("time");
-    
+        const timeInput =
+            document.getElementById("time");
+
+        const activityIdInput =
+            document.getElementById("activityId");
+
+        const roleSelect =
+            document.getElementById("role");
+
+        const form =
+            document.getElementById("activityRegistrationForm");
+
+        const submitButton =
+            document.getElementById("submitButton");
+
+        const params =
+            new URLSearchParams(window.location.search);
+
+        const view = (
+            params.get("view") ||
+            params.get("role") ||
+            "resident"
+        ).toLowerCase();
+
+        // Set navigation links
+        const activitiesUrl =
+            "activities.html?view=" + encodeURIComponent(view);
+
+        document.getElementById("activitiesLink").href =
+            activitiesUrl;
+
+        document.getElementById("backToActivities").href =
+            activitiesUrl;
+
+        // Automatically select registration role
+        if (view === "resident") {
+            roleSelect.value = "Resident";
+        } else if (view === "volunteer") {
+            roleSelect.value = "Volunteer";
+        }
+
         let activities = [];
-    
+
+        // Load activities from the backend
         async function loadActivities() {
+
+            activitySelect.innerHTML =
+                '<option value="">Loading activities...</option>';
+
             try {
-              const response = await fetch(
-    "https://careconnect-donation.onrender.com/activities"
-);
-    
+
+                const response = await fetch(
+                    API_URL + "/activities"
+                );
+
                 if (!response.ok) {
                     throw new Error("Could not load activities");
                 }
-    
+
                 activities = await response.json();
-    
+
                 activitySelect.innerHTML =
                     '<option value="">Choose an activity</option>';
-    
+
                 activities.forEach(activity => {
-                    const option = document.createElement("option");
-                    option.value = String(activity.activity_id);
-                    option.textContent = activity.title;
+
+                    const option =
+                        document.createElement("option");
+
+                    option.value =
+                        String(activity.activity_id);
+
+                    option.textContent =
+                        activity.title;
+
                     activitySelect.appendChild(option);
                 });
-    
-                const params = new URLSearchParams(window.location.search);
+
+                // Select activity passed from activities page
                 const activityId = params.get("id");
-    
+
                 if (activityId) {
                     activitySelect.value = activityId;
                     updateActivityDetails();
                 }
-    
+
+                if (activities.length === 0) {
+                    activitySelect.innerHTML =
+                        '<option value="">No activities available</option>';
+                }
+
             } catch (error) {
+
                 activitySelect.innerHTML =
                     '<option value="">Unable to load activities</option>';
-                console.error(error);
+
+                console.error("Activity loading error:", error);
             }
         }
-    
+
+        // Display selected activity date and time
         function updateActivityDetails() {
+
             const selected = activities.find(
                 activity =>
-                    String(activity.activity_id) === activitySelect.value
+                    String(activity.activity_id) ===
+                    activitySelect.value
             );
-            document.getElementById("activityId").value=activitySelect.value;
-    
+
+            activityIdInput.value =
+                activitySelect.value;
+
             if (!selected) {
+
+                dateDisplay.value = "";
+                timeDisplay.value = "";
+
+                dateInput.value = "";
+                timeInput.value = "";
+
+                return;
+            }
+
+            dateDisplay.value =
+                selected.activity_date || "";
+
+            timeDisplay.value =
+                selected.activity_time || "";
+
+            dateInput.value =
+                selected.activity_date || "";
+
+            timeInput.value =
+                selected.activity_time || "";
+        }
+
+        activitySelect.addEventListener(
+            "change",
+            updateActivityDetails
+        );
+
+        // Submit registration to Java backend
+        form.addEventListener("submit", async function(event) {
+
+            event.preventDefault();
+
+            if (!activityIdInput.value) {
+                alert("Please select an activity.");
+                return;
+            }
+
+            if (!roleSelect.value) {
+                alert("Please select your role.");
+                return;
+            }
+
+            const data = new URLSearchParams();
+
+            data.append(
+                "activity_id",
+                activityIdInput.value
+            );
+
+            data.append(
+                "role",
+                roleSelect.value
+            );
+
+            data.append(
+                "message",
+                document.getElementById("message").value
+            );
+
+            submitButton.disabled = true;
+            submitButton.textContent = "Submitting...";
+
+            try {
+
+                const response = await fetch(
+                    API_URL + "/activity-register",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type":
+                                "application/x-www-form-urlencoded"
+                        },
+
+                        body: data.toString()
+                    }
+                );
+
+                const result = await response.text();
+
+                if (!response.ok) {
+                    throw new Error(result);
+                }
+
+                alert(
+                    "Activity registration submitted successfully!"
+                );
+
+                form.reset();
+
+                if (view === "resident") {
+                    roleSelect.value = "Resident";
+                } else if (view === "volunteer") {
+                    roleSelect.value = "Volunteer";
+                }
+
+                activityIdInput.value = "";
                 dateDisplay.value = "";
                 timeDisplay.value = "";
                 dateInput.value = "";
                 timeInput.value = "";
-                return;
+
+            } catch (error) {
+
+                console.error("Registration error:", error);
+
+                alert(
+                    "Registration failed: " + error.message
+                );
+
+            } finally {
+
+                submitButton.disabled = false;
+                submitButton.textContent =
+                    "Submit Registration";
             }
-    
-            dateDisplay.value = selected.activity_date;
-            timeDisplay.value = selected.activity_time;
-            dateInput.value = selected.activity_date;
-            timeInput.value = selected.activity_time;
-        }
-    
-        activitySelect.addEventListener("change", updateActivityDetails);
-    
-        loadActivities();
-    </script>
-<script>
-document.getElementById("activityRegistrationForm")
-.addEventListener("submit", async function(event) {
-
-    event.preventDefault();
-
-    const API_URL = "https://careconnect-donation.onrender.com";
-
-    const data = new URLSearchParams({
-        activity_id: document.getElementById("activityId").value,
-        role: document.getElementById("role").value,
-        date: document.getElementById("date").value,
-        time: document.getElementById("time").value,
-        message: document.getElementById("message").value
-    });
-
-    try {
-        const response = await fetch(API_URL + "/activity-register", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/x-www-form-urlencoded"
-            },
-            body: data
         });
 
-        const result = await response.text();
+        // Start loading activities
+        loadActivities();
 
-        if (!response.ok) {
-            throw new Error(result);
-        }
+    </script>
 
-        alert("Registration submitted successfully!");
-        this.reset();
-
-    } catch (error) {
-        alert("Registration failed: " + error.message);
-    }
-});
-</script>
 </body>
 </html>
