@@ -41,30 +41,76 @@
 
                 <button type="submit">Login</button>
             </form>
-            <script>
-                document.querySelector("form").addEventListener("submit", function(event) {
-                    event.preventDefault();
-                
-                    const role = document.getElementById("role").value;
-                    const email = document.getElementById("email").value;
-                    const password = document.getElementById("password").value;
-                
-                    if (!role || !email || !password) {
-                        alert("Please fill all fields.");
-                        return;
-                    }
-                
-                    if (role === "staff") {
-                        window.location.href = "staff-dashboard.html";
-                    }
-                    else if (role === "volunteer") {
-                        window.location.href = "volunteer-dashboard.html";
-                    }
-                    else if (role === "resident") {
-                        window.location.href = "resident-dashboard.html";
-                    }
-                });
-                </script>
+            
+<script>
+    document.querySelector("form").addEventListener("submit", async function(event) {
+        event.preventDefault();
+    
+        const role = document.getElementById("role").value;
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
+    
+        if (!role || !email || !password) {
+            alert("Please fill all fields.");
+            return;
+        }
+    
+        // Replace this with your actual Render Primary URL
+        const API_URL = "https://careconnect-donation.onrender.com";
+    
+        try {
+            const response = await fetch(API_URL + "/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                body: new URLSearchParams({
+                    email: email,
+                    password: password,
+                    role: role
+                })
+            });
+    
+            const responseText = await response.text();
+            let result;
+    
+            try {
+                result = JSON.parse(responseText);
+            } catch {
+                throw new Error(responseText || "Unexpected server response.");
+            }
+    
+            if (!response.ok || !result.success) {
+                alert(result.message || "Invalid email or password.");
+                return;
+            }
+    
+            // Save the authenticated user's details
+            sessionStorage.setItem("user_id", result.user_id);
+            sessionStorage.setItem("full_name", result.full_name);
+            sessionStorage.setItem("email", result.email);
+            sessionStorage.setItem("role", result.role);
+    
+            // Open the correct dashboard
+            const loggedInRole = result.role.toLowerCase();
+    
+            if (loggedInRole === "staff") {
+                window.location.href = "staff-dashboard.html";
+            } else if (loggedInRole === "volunteer") {
+                window.location.href = "volunteer-dashboard.html";
+            } else if (loggedInRole === "resident") {
+                window.location.href = "resident-dashboard.html";
+            } else {
+                alert("Unknown user role.");
+            }
+    
+        } catch (error) {
+            console.error("Login error:", error);
+            alert("Unable to connect to the server. Please try again.");
+        }
+    });
+    </script>
+    
             <p class="register-link">
                 New volunteer?
                 <a href="register.html">Create an account</a>
