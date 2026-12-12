@@ -22,7 +22,7 @@
             <h2>Activity Registration</h2>
             <p>Choose an activity and submit your registration.</p>
 
-            <form action="/activity-register" method="post">
+           <form id="activityRegistrationForm">
                 <input type="hidden" id="activityId" name="activity_id">
                 <label for="role">Registering As</label>
                 <select id="role" name="role" required>
@@ -154,6 +154,44 @@ if (view === "resident") {
     
         loadActivities();
     </script>
+<script>
+document.getElementById("activityRegistrationForm")
+.addEventListener("submit", async function(event) {
 
+    event.preventDefault();
+
+    const API_URL = "https://careconnect-donation.onrender.com";
+
+    const data = new URLSearchParams({
+        activity_id: document.getElementById("activityId").value,
+        role: document.getElementById("role").value,
+        date: document.getElementById("date").value,
+        time: document.getElementById("time").value,
+        message: document.getElementById("message").value
+    });
+
+    try {
+        const response = await fetch(API_URL + "/activity-register", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/x-www-form-urlencoded"
+            },
+            body: data
+        });
+
+        const result = await response.text();
+
+        if (!response.ok) {
+            throw new Error(result);
+        }
+
+        alert("Registration submitted successfully!");
+        this.reset();
+
+    } catch (error) {
+        alert("Registration failed: " + error.message);
+    }
+});
+</script>
 </body>
 </html>
