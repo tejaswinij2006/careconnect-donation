@@ -79,8 +79,7 @@
 
         <h2>Create New Announcement</h2>
 
-        <form action="/add-announcement" method="post">
-
+       <form id="announcementForm">
             <label for="title">Announcement Title</label>
             <input type="text" id="title" name="title"
             placeholder="Enter announcement title" required>
@@ -106,6 +105,54 @@
     </p>
 
 </main>
+<script>
+const API_URL = "https://careconnect-donation.onrender.com";
 
+document.getElementById("announcementForm")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const message = document.getElementById("message");
+
+    const title = document.getElementById("title").value.trim();
+    const date = document.getElementById("date").value;
+    const description =
+        document.getElementById("description").value.trim();
+
+    message.textContent = "Publishing...";
+
+    try {
+        const response = await fetch(
+            API_URL + "/add-announcement",
+            {
+                method: "POST",
+                headers: {
+                    "Content-Type":
+                        "application/x-www-form-urlencoded;charset=UTF-8"
+                },
+                body: new URLSearchParams({
+                    title: title,
+                    date: date,
+                    description: description
+                })
+            }
+        );
+
+        const result = await response.text();
+
+        if (!response.ok) {
+            throw new Error(result);
+        }
+
+        message.textContent = result;
+        this.reset();
+
+    } catch (error) {
+        message.textContent =
+            "Unable to publish: " + error.message;
+    }
+});
+</script>
 </body>
 </html>
