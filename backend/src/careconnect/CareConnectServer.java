@@ -48,6 +48,33 @@ System.getenv("DB_PASSWORD");
 
         server.createContext("/", exchange -> {
 
+            // CORS CONFIGURATION
+            exchange.getResponseHeaders().set(
+                "Access-Control-Allow-Origin",
+                "https://tejaswinij2006.github.io"
+            );
+
+            exchange.getResponseHeaders().set(
+                "Access-Control-Allow-Methods",
+                "GET, POST, OPTIONS"
+            );
+
+            exchange.getResponseHeaders().set(
+                "Access-Control-Allow-Headers",
+                "Content-Type"
+            );
+
+            exchange.getResponseHeaders().set(
+                "Vary", "Origin"
+            );
+
+            // Handle browser preflight requests
+            if (exchange.getRequestMethod().equals("OPTIONS")) {
+                exchange.sendResponseHeaders(204, -1);
+                exchange.close();
+                return;
+            }
+
             String requestPath =
                 exchange.getRequestURI().getPath();
 
