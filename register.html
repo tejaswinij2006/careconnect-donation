@@ -147,116 +147,118 @@
         </div>
     </div>
 
-    <script>
-        const form = document.getElementById("registrationForm");
-        const registerButton = document.getElementById("registerButton");
+   
+<script>
+    const API_URL = "https://careconnect-donation.onrender.com";
 
-        const popupOverlay = document.getElementById("popupOverlay");
-        const popupTitle = document.getElementById("popupTitle");
-        const popupMessage = document.getElementById("popupMessage");
-        const popupIcon = document.getElementById("popupIcon");
-        const popupButton = document.getElementById("popupButton");
+    const form = document.getElementById("registrationForm");
+    const registerButton = document.getElementById("registerButton");
 
-        let registrationSuccessful = false;
+    const popupOverlay = document.getElementById("popupOverlay");
+    const popupTitle = document.getElementById("popupTitle");
+    const popupMessage = document.getElementById("popupMessage");
+    const popupIcon = document.getElementById("popupIcon");
+    const popupButton = document.getElementById("popupButton");
 
-        function showPopup(success, message) {
-            registrationSuccessful = success;
+    let registrationSuccessful = false;
 
-            popupTitle.textContent = success
-                ? "Registration Successful!"
-                : "Registration Failed";
+    function showPopup(success, message) {
+        registrationSuccessful = success;
 
-            popupMessage.textContent = message;
+        popupTitle.textContent = success
+            ? "Registration Successful!"
+            : "Registration Failed";
 
-            popupIcon.textContent = success ? "✓" : "!";
-            popupIcon.className = success
-                ? "popup-icon"
-                : "popup-icon error";
+        popupMessage.textContent = message;
+        popupIcon.textContent = success ? "✓" : "!";
+        popupIcon.className = success
+            ? "popup-icon"
+            : "popup-icon error";
 
-            popupTitle.className = success ? "" : "error";
+        popupTitle.className = success ? "" : "error";
 
-            popupButton.textContent = success
-                ? "Go to Login"
-                : "Try Again";
+        popupButton.textContent = success
+            ? "Go to Login"
+            : "Try Again";
 
-            popupOverlay.style.display = "flex";
+        popupOverlay.style.display = "flex";
+    }
+
+    popupButton.addEventListener("click", function () {
+        popupOverlay.style.display = "none";
+
+        if (registrationSuccessful) {
+            window.location.href = "login.html";
+        }
+    });
+
+    form.addEventListener("submit", async function (event) {
+        event.preventDefault();
+
+        const password =
+            document.getElementById("password").value;
+
+        const confirmPassword =
+            document.getElementById("confirmPassword").value;
+
+        if (password !== confirmPassword) {
+            showPopup(false, "Passwords do not match. Please try again.");
+            return;
         }
 
-        popupButton.addEventListener("click", function () {
-            popupOverlay.style.display = "none";
+        registerButton.disabled = true;
+        registerButton.textContent = "Creating Account...";
 
-            if (registrationSuccessful) {
-                window.location.href = "login.html";
+        try {
+            const formData = new URLSearchParams();
+
+            formData.append("name",
+                document.getElementById("name").value.trim());
+
+            formData.append("email",
+                document.getElementById("email").value.trim());
+
+            formData.append("phone",
+                document.getElementById("phone").value.trim());
+
+            formData.append("password", password);
+
+            const response = await fetch(API_URL + "/register", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                body: formData.toString()
+            });
+
+            const result = await response.text();
+
+            if (!response.ok) {
+                throw new Error(result || "Registration could not be completed.");
             }
-        });
 
-        form.addEventListener("submit", async function (event) {
-            event.preventDefault();
+            form.reset();
 
-            const password =
-                document.getElementById("password").value;
+            showPopup(
+                true,
+                "Your CareConnect volunteer account has been created successfully."
+            );
 
-            const confirmPassword =
-                document.getElementById("confirmPassword").value;
+        } catch (error) {
+            console.error("Registration error:", error);
 
-            if (password !== confirmPassword) {
-                showPopup(false, "Passwords do not match. Please try again.");
-                return;
-            }
+            showPopup(
+                false,
+                error.message || "Unable to connect to the server. Please try again."
+            );
 
-            registerButton.disabled = true;
-            registerButton.textContent = "Creating Account...";
+        } finally {
+            registerButton.disabled = false;
+            registerButton.textContent = "Create Account";
+        }
+    });
+</script>
 
-            try {
-                const formData = new URLSearchParams();
-
-                formData.append("name",
-                    document.getElementById("name").value.trim());
-
-                formData.append("email",
-                    document.getElementById("email").value.trim());
-
-                formData.append("phone",
-                    document.getElementById("phone").value.trim());
-
-                formData.append("password", password);
-
-                const response = await fetch("/register", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type":
-                            "application/x-www-form-urlencoded"
-                    },
-                    body: formData.toString()
-                });
-
-                const result = await response.text();
-
-                if (!response.ok) {
-                    throw new Error(
-                        result || "Registration could not be completed."
-                    );
-                }
-
-                form.reset();
-
-                showPopup(
-                    true,
-                    "Your CareConnect volunteer account has been created successfully."
-                );
-
-            } catch (error) {
-                showPopup(
-                    false,
-                    error.message || "Unable to connect to the server. Please try again."
-                );
-
-            } finally {
-                registerButton.disabled = false;
-                registerButton.textContent = "Create Account";
-            }
-        });
-    </script>
 
 </body>
 </html>
