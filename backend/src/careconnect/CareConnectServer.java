@@ -49,11 +49,16 @@ System.getenv("DB_PASSWORD");
         server.createContext("/", exchange -> {
 
             // CORS CONFIGURATION
-            exchange.getResponseHeaders().set(
-                "Access-Control-Allow-Origin",
-                "https://tejaswinij2006.github.io"
-            );
+           String origin = exchange.getRequestHeaders().getFirst("Origin");
 
+if ("https://tejaswinij2006.github.io".equals(origin)
+        || "https://careconnect-donation.pages.dev".equals(origin)) {
+    exchange.getResponseHeaders().set(
+        "Access-Control-Allow-Origin", origin
+    );
+}
+
+exchange.getResponseHeaders().set("Vary", "Origin");
             exchange.getResponseHeaders().set(
                 "Access-Control-Allow-Methods",
                 "GET, POST, OPTIONS"
