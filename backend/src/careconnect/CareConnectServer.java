@@ -34,42 +34,20 @@ private static final String DB_PASSWORD =
 System.getenv("DB_PASSWORD");
 
     // WEBSITE FOLDER
-   private static final Path WEBSITE_FOLDER =
-        Path.of(System.getProperty("user.dir")).toAbsolutePath().normalize();
+    private static final Path WEBSITE_FOLDER = Path.of(
+        "C:/Users/yasha/OneDrive/Documents/OldAgeHomePortal"
+    ).toAbsolutePath().normalize();
 
     public static void main(String[] args) throws IOException {
 
         testDatabaseConnection();
 
-     HttpServer server = HttpServer.create(
-    new InetSocketAddress(
-        Integer.parseInt(System.getenv().getOrDefault("PORT", "8080"))
-    ), 0
-);
+        HttpServer server = HttpServer.create(
+            new InetSocketAddress(8080), 0
+        );
 
         server.createContext("/", exchange -> {
-exchange.getResponseHeaders().set(
-    "Access-Control-Allow-Origin",
-    "https://tejaswinij2006.github.io"
-);
 
-exchange.getResponseHeaders().set(
-    "Access-Control-Allow-Methods",
-    "GET, POST, OPTIONS"
-);
-
-exchange.getResponseHeaders().set(
-    "Access-Control-Allow-Headers",
-    "Content-Type"
-);
-
-exchange.getResponseHeaders().set("Vary", "Origin");
-
-if (exchange.getRequestMethod().equals("OPTIONS")) {
-    exchange.sendResponseHeaders(204, -1);
-    exchange.close();
-    return;
-}
             String requestPath =
                 exchange.getRequestURI().getPath();
 
@@ -593,36 +571,99 @@ if (exchange.getRequestMethod().equals("OPTIONS")) {
                     sendJson(exchange, 200, json.toString());
                     return;
                 }
-             // ADD ANNOUNCEMENT
-                if (requestPath.equals("/add-announcement")
-                        && method.equals("POST")) {
 
-                    Map<String, String> data = readFormData(exchange);
+             // ADD ANNOUNCEMENT TO DATABASE
+             if (requestPath.equals("/add-announcement")
+                     && method.equals("POST")) {
 
-                    String record =
-                        data.getOrDefault("title", "") + " | "
-                        + data.getOrDefault("date", "") + " | "
-                        + data.getOrDefault("description", "")
-                            .replace("|", " ")
-                            .replace("\n", " ")
-                            .replace("\r", " ")
-                        + System.lineSeparator();
+                 Map<String, String> data = readFormData(exchange);
 
-                    Path announcementPath =
-                        WEBSITE_FOLDER.resolve("announcements.txt");
+                 String title = data.getOrDefault("title", "").trim();
+                 String date = data.getOrDefault("date", "").trim();
+                 String description =
+                     data.getOrDefault("description", "").trim();
 
-                    Files.writeString(
-                        announcementPath,
-                        record,
-                        StandardCharsets.UTF_8,
-                        StandardOpenOption.CREATE,
-                        StandardOpenOption.APPEND
-                    );
+                 if (title.isEmpty() || date.isEmpty()
+                         || description.isEmpty()) {
+                     sendResponse(exchange, 400,
+                         "Please fill all announcement fields.");
+                     return;
+                 }
 
-                    sendResponse(exchange, 200,
-                        "Announcement published successfully!");
-                    return;
-                }
+                 String sql = "INSERT INTO announcements "
+                     + "(title, announcement_date, description) "
+                     + "VALUES (?, ?, ?)";
+
+                 try (Connection connection = getConnection();
+                      PreparedStatement statement =
+                          connection.prepareStatement(sql)) {
+
+                     statement.setString(1, title);
+                     statement.setString(2, date);
+                     statement.setString(3, description);
+
+                     statement.executeUpdate();
+
+                     sendResponse(exchange, 200,
+                         "Announcement published successfully!");
+                 }
+
+                 return;
+             }
+
+             // FETCH ANNOUNCEMENTS FROM DATABASE
+             if (requestPath.equals("/announcements")
+                     && method.equals("GET")) {
+
+                 StringBuilder json = new StringBuilder("[");
+                 boolean first = true;
+
+                 String sql =
+                     "SELECT announcement_id, title, "
+                     + "announcement_date, description "
+                     + "FROM announcements "
+                     + "ORDER BY announcement_id DESC";
+
+                 try (Connection connection = getConnection();
+                      PreparedStatement statement =
+                          connection.prepareStatement(sql);
+                      ResultSet result = statement.executeQuery()) {
+
+                     while (result.next()) {
+
+                         if (!first) {
+                             json.append(",");
+                         }
+
+                         json.append("{");
+
+                         json.append("\"announcement_id\":")
+                             .append(result.getInt("announcement_id"))
+                             .append(",");
+
+                         appendJsonField(json, "title",
+                             result.getString("title"));
+                         json.append(",");
+
+                         appendJsonField(json, "announcement_date",
+                             result.getString("announcement_date"));
+                         json.append(",");
+
+                         appendJsonField(json, "description",
+                             result.getString("description"));
+
+                         json.append("}");
+
+                         first = false;
+                     }
+                 }
+
+                 json.append("]");
+
+                 sendJson(exchange, 200, json.toString());
+                 return;
+             }
+
 
                 // FETCH REGISTRATIONS FROM MYSQL
                 if (requestPath.equals("/registrations")
