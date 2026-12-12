@@ -97,122 +97,106 @@
 
     </main>
 
-    <script>
+   
+<script>
+    const API_URL = "https://careconnect-donation.onrender.com";
 
-        // Identify the user role
+    // Identify the user role
+    const params = new URLSearchParams(window.location.search);
 
-        const params = new URLSearchParams(window.location.search);
+    const view = (
+        params.get("role") ||
+        params.get("view") ||
+        "resident"
+    ).toLowerCase();
 
-        const view = (
-            params.get("role") ||
-            params.get("view") ||
-            "resident"
-        ).toLowerCase();
+    // Set the correct dashboard link
+    const backLink = document.getElementById("backlink");
 
-        // Set the correct dashboard link
+    if (view === "volunteer") {
+        backLink.href = "volunteer-dashboard.html";
+        backLink.innerHTML =
+            "<span>←</span> Back to Volunteer Dashboard";
+    } else if (view === "staff") {
+        backLink.href = "staff-dashboard.html";
+        backLink.innerHTML =
+            "<span>←</span> Back to Staff Dashboard";
+    } else {
+        backLink.href = "resident-dashboard.html";
+        backLink.innerHTML =
+            "<span>←</span> Back to Resident Dashboard";
+    }
 
-        const backLink = document.getElementById("backlink");
+    // Load announcements from the database API
+    fetch(API_URL + "/announcements")
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Unable to load announcements");
+            }
+            return response.json();
+        })
+        .then(data => {
+            const container =
+                document.getElementById("announcements-list");
 
-        if (view === "volunteer") {
+            container.innerHTML = "";
 
-            backLink.href = "volunteer-dashboard.html";
-            backLink.innerHTML =
-                "<span>←</span> Back to Volunteer Dashboard";
+            if (!Array.isArray(data) || data.length === 0) {
+                container.innerHTML =
+                    "<p>No announcements available.</p>";
+                return;
+            }
 
-        } else if (view === "staff") {
+            data.forEach(item => {
+                const card = document.createElement("div");
+                card.className = "dashboard-card";
 
-            backLink.href = "staff-dashboard.html";
-            backLink.innerHTML =
-                "<span>←</span> Back to Staff Dashboard";
+                const heading = document.createElement("h3");
+                heading.textContent = item.title || "";
 
-        } else {
+                const date = document.createElement("p");
+                date.innerHTML = "<strong>Date:</strong> ";
 
-            backLink.href = "resident-dashboard.html";
-            backLink.innerHTML =
-                "<span>←</span> Back to Resident Dashboard";
-        }
+                const rawDate = item.announcement_date || "";
+                const dateParts = rawDate.substring(0, 10).split("-");
 
-        // Load announcements
+                const months = [
+                    "January", "February", "March", "April",
+                    "May", "June", "July", "August",
+                    "September", "October", "November", "December"
+                ];
 
-        fetch("announcements.txt")
-            .then(response => {
+                const formattedDate =
+                    dateParts.length === 3 &&
+                    Number(dateParts[1]) >= 1 &&
+                    Number(dateParts[1]) <= 12
+                    ? Number(dateParts[2]) + " " +
+                      months[Number(dateParts[1]) - 1] +
+                      " " + dateParts[0]
+                    : rawDate;
 
-                if (!response.ok) {
-                    throw new Error("Unable to load announcements");
-                }
+                date.appendChild(
+                    document.createTextNode(formattedDate)
+                );
 
-                return response.text();
-            })
+                const message = document.createElement("p");
+                message.textContent = item.description || "";
 
-            .then(data => {
+                card.appendChild(heading);
+                card.appendChild(date);
+                card.appendChild(message);
 
-                const container =
-                    document.getElementById("announcements-list");
-
-                container.innerHTML = "";
-
-                const records = data.trim().split("\n");
-
-                records.forEach(record => {
-
-                    if (record.trim() === "") return;
-
-                    const parts = record.split("|");
-
-                    const card = document.createElement("div");
-                    card.className = "dashboard-card";
-
-                    const dateParts = (parts[1] || "").trim().split("-");
-
-                    const months = [
-                        "January", "February", "March", "April",
-                        "May", "June", "July", "August",
-                        "September", "October", "November", "December"
-                    ];
-
-                    const formattedDate = dateParts.length === 3 &&
-                        Number(dateParts[1]) >= 1 &&
-                        Number(dateParts[1]) <= 12
-                        ? dateParts[2] + " " +
-                          months[Number(dateParts[1]) - 1] +
-                          " " + dateParts[0]
-                        : parts[1] || "";
-
-                    const heading = document.createElement("h3");
-                    heading.textContent = parts[0] || "";
-
-                    const date = document.createElement("p");
-                    date.innerHTML = "<strong>Date:</strong> ";
-                    date.append(document.createTextNode(formattedDate));
-
-                    const message = document.createElement("p");
-                    message.textContent = parts[2] || "";
-
-                    card.appendChild(heading);
-                    card.appendChild(date);
-                    card.appendChild(message);
-
-                    container.appendChild(card);
-
-                });
-
-                if (container.innerHTML === "") {
-                    container.innerHTML =
-                        "<p>No announcements available.</p>";
-                }
-
-            })
-
-            .catch(error => {
-
-                console.error("Error loading announcements:", error);
-
-                document.getElementById("announcements-list").innerHTML =
-                    "<p>Unable to load announcements.</p>";
-
+                container.appendChild(card);
             });
+        })
+        .catch(error => {
+            console.error("Error loading announcements:", error);
 
-    </script>
+            document.getElementById("announcements-list").innerHTML =
+                "<p>Unable to load announcements. Please try again later.</p>";
+        });
+</script>
+
 
 </body>
 </html>
