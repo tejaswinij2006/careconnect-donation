@@ -57,7 +57,7 @@
                 document.getElementById("resident-registrations");
         
             try {
-                const response = await fetch("/registrations");
+                const response = await fetch("https://careconnect-donation.onrender.com/registrations");
         
                 if (!response.ok) {
                     throw new Error("Unable to fetch registrations");
