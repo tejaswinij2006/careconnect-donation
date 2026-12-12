@@ -94,7 +94,9 @@ if (view === "resident") {
     
         async function loadActivities() {
             try {
-                const response = await fetch("/activities");
+              const response = await fetch(
+    "https://careconnect-donation.onrender.com/activities"
+);
     
                 if (!response.ok) {
                     throw new Error("Could not load activities");
